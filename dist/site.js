@@ -28,6 +28,12 @@ matchMedia('(max-width: 1120px)').addEventListener('change', event => {
   if (event.matches && nav.contains(document.activeElement)) toggle.focus();
 });
 
+const stories = document.querySelectorAll('#customer-stories .practice-story');
+if (stories.length > 1) {
+  const selected = Math.floor(Math.random() * stories.length);
+  stories.forEach((story, index) => { story.hidden = index !== selected; });
+}
+
 const imagePreview = document.querySelector('.image-preview');
 if (imagePreview?.showModal) {
   const caption = imagePreview.querySelector('figcaption');

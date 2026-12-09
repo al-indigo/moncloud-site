@@ -212,8 +212,7 @@ main > .section + .section { padding-top: 0; }
 a.news-source { text-decoration: underline; text-underline-offset: .17em; }
 
 .pale { background: #f1f5fc; }
-.story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 20px; }
-.practice-story { display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: clamp(14px, 2vw, 24px); background: white; border: 1px solid var(--line); border-radius: 7px; }
+.practice-story { max-width: 870px; padding: clamp(14px, 2vw, 24px); background: white; border: 1px solid var(--line); border-radius: 7px; }
 .story-text { padding-inline-start: 16px; border-inline-start: 3px solid var(--blue); font-size: clamp(1.04rem, 1.45vw, 1.22rem); line-height: 1.42; }
 .story-text blockquote { border: 0; padding: 0; }
 .story-credit { display: grid; grid-template-columns: clamp(74px, 11vw, 118px) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); align-items: center; margin-top: 18px; }
