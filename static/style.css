@@ -418,6 +418,7 @@ html:has(.image-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .footmain { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; gap: 14px 22px; }
 .footbrand .brand { width: 108px; margin-bottom: 8px; }
 .footbrand p { color: #bbc8da; }
+.page-updated { margin-top: 16px; color: #9daec7; font-size: .78rem; }
 .foot-contact, .foot-links { display: flex; flex-wrap: wrap; gap: 5px 12px; }
 .foot-contact { flex-direction: column; align-items: flex-start; }
 .foot-links a, .foot-contact a { text-decoration: underline; text-underline-offset: .18em; }

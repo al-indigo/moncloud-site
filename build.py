@@ -4,6 +4,7 @@ import json
 import posixpath
 import re
 import shutil
+import subprocess
 from collections import defaultdict
 from datetime import date
 from html import escape, unescape
@@ -47,6 +48,15 @@ def block(title, body, ident=''):
 def localized(iso, language):
     day = date.fromisoformat(iso)
     return f'{day.day} {MONTHS[language][day.month - 1]} {day.year}'
+
+
+def last_modified(paths):
+    if not (ROOT / '.git').exists() or not shutil.which('git'):
+        return ''
+    result = subprocess.run(['git', 'log', '-1', '--format=%cs', '--',
+                             *(str(path.relative_to(ROOT)) for path in paths)],
+                            cwd=ROOT, check=True, capture_output=True, text=True)
+    return result.stdout.strip()
 
 
 def inline(value):
@@ -183,7 +193,8 @@ def page_fragment(path, template, company, dynamic):
             raise ValueError(f'Duplicate field {key} in {path}')
         fields[key] = re.sub(r'\[\[(\w+)\]\]',lambda m: company[m[1]],value.strip())
     layout = (TEMPLATES / template).read_text(encoding='utf-8')
-    layout = re.sub(r'@@(\w+)@@',lambda m: dynamic[m[1]] if m[1] != 'language_switch' else m[0],layout)
+    layout = re.sub(r'@@(\w+)@@', lambda m: m[0] if m[1] in ('language_switch', 'page_updated')
+                    else dynamic[m[1]], layout)
     body = re.sub(r'\{\{([\w-]+)\}\}',lambda m: escape(fields[m[1]],quote=True),layout)
     return fields.get('page-title', ''), fields.get('seo-description', fields.get('description', '')), body
 
@@ -208,16 +219,29 @@ def load_content(language, base_company, services, demo_markup, base_url):
     dynamic['email'] = escape(company['email'], quote=True)
     dynamic['calculator_labels'] = escape(json.dumps(labels['calculator'], ensure_ascii=False), quote=True)
     # Render the sections from the same source fields for the overview and legacy URLs.
+    knowledge_sections = (*KNOWLEDGE_PAGES, 'patents')
     knowledge_fragments = {}
     for heading in (2, 3):
         context = dict(dynamic, knowledge_heading=str(heading))
         knowledge_fragments[heading] = {
             name + '_body': page_fragment(content / 'pages' / (name + '.md'),
                                          'knowledge/' + name + '.html', company, context)[2]
-            for name in (*KNOWLEDGE_PAGES, 'patents')
+            for name in knowledge_sections
         }
     pages = {}
     shared = {}
+    knowledge_templates = {name: TEMPLATES / 'knowledge' / (name + '.html') for name in knowledge_sections}
+    demo_assets = ROOT / 'static/assets/demo-center'
+    extra_sources = {
+        'home': (content / 'stories.json', content / 'news'),
+        'news': (content / 'news-archive.json', content / 'news'),
+        'knowledge': (*(content / 'pages' / (name + '.md') for name in knowledge_sections),
+                      *knowledge_templates.values()),
+        'compute': (CONTENT / 'compute-pricing.json', ROOT / 'static/calculator.js'),
+        'demo': (CONTENT / 'demo-catalog.json', CONTENT / 'services.json', demo_assets),
+        'contacts': (CONTENT / 'company.json', content / 'company.json'),
+    }
+    extra_sources.update({name: (path,) for name, path in knowledge_templates.items()})
     for path in sorted((content / 'pages').rglob('*.md')):
         name = path.relative_to(content / 'pages').with_suffix('').as_posix()
         context = dict(dynamic, **knowledge_fragments[3 if name == 'knowledge' else 2])
@@ -225,11 +249,13 @@ def load_content(language, base_company, services, demo_markup, base_url):
         if name.startswith('_'):
             shared[name] = item[2]
         else:
-            pages['' if name == 'home' else name] = item
+            sources = (path, TEMPLATES / (name + '.html'), *extra_sources.get(name, ()))
+            pages['' if name == 'home' else name] = (*item, sources)
     for entry in news:
         if entry['slug'] in pages:
             raise ValueError('Duplicate URL ' + entry['slug'])
-        pages[entry['slug']] = render_article(entry, labels, language, base_url)
+        item = render_article(entry, labels, language, base_url)
+        pages[entry['slug']] = (*item, (content / (entry['slug'] + '.md'),))
     documentation_pages = {article['slug'] for article in news if article.get('documentation_url')}
     return company, labels, pages, shared, documentation_pages
 
@@ -301,7 +327,10 @@ def build(out, base_url, demo_request_api=None, hosted=False):
 
     def render(slug, language, folder):
         company, labels, pages, shared, documentation_pages = localized_content[language]
-        title, description, body = pages[slug]
+        title, description, body, sources = pages[slug]
+        modified = last_modified(sources)
+        updated = (f'<p class="page-updated">{escape(labels["page_updated"])} '
+                   f'<time datetime="{modified}">{localized(modified, language)}</time></p>' if modified else '')
         article = slug.startswith('news/')
         parts = slug.split('/')
         parents = [''] + ['/'.join(parts[:i]) for i in range(1, len(parts))]
@@ -368,7 +397,8 @@ def build(out, base_url, demo_request_api=None, hosted=False):
                    'site_name': escape(seo['site_name'], quote=True), 'og_type': 'article' if article else 'website',
                    'share_url': escape(share_url, quote=True), 'share_width': str(share['width']),
                    'share_height': str(share['height']), 'share_alt': escape(share['alt'][language], quote=True),
-                   'footer': shared['_footer'], 'breadcrumbs': crumbs, 'body': body, 'language': language,
+                   'footer': shared['_footer'].replace('@@page_updated@@', updated),
+                   'breadcrumbs': crumbs, 'body': body, 'language': language,
                    'alternates': alternates, 'og_locale': 'ru_RU' if language == 'ru' else 'en_US',
                    'external_note': escape(labels['external_note']),
                    'page_assets': demo_assets if slug == 'demo' else '',
