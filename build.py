@@ -157,7 +157,7 @@ def listings(news, labels, archive, language):
 
 def render_stories(stories):
     figures = []
-    for index, story in enumerate(stories):
+    for story in stories:
         logo = ''
         if story.get('logo'):
             image = escape(story['logo'], quote=True)
@@ -167,8 +167,7 @@ def render_stories(stories):
         context = escape(story['context'])
         body = f'<blockquote>{text}</blockquote>' if story.get('quote') else f'<p>{text}</p>'
         action = link(story['link_label'], story['url'])
-        hidden = ' hidden' if index else ''
-        figures.append(f'<figure class="practice-story" data-story{hidden}>'
+        figures.append('<figure class="practice-story">'
                        f'<div class="story-text">{body}</div><figcaption class="story-credit">'
                        f'{logo}'
                        f'<div class="story-attribution"><strong>{name}</strong><p>{context}</p>{action}</div>'

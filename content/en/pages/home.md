@@ -121,30 +121,6 @@ Adapt or optimize systems software for your workload.
 <!-- caption-6 -->
 Development / R&D
 
-<!-- paragraph-9 -->
-Case study · mon.cloud
-
-<!-- section-2 -->
-A private cloud for three divisions
-
-<!-- paragraph-10 -->
-MonArk-IT moved its workloads to mon.cloud in stages. Two planned platform upgrades ran without interrupting users.
-
-<!-- link-3 -->
-Read the case study
-
-<!-- url-9 -->
-@/cases/monarch-it/
-
-<!-- strong-1 -->
-30
-
-<!-- paragraph-11 -->
-virtual machines in production
-
-<!-- text-3 -->
-as of 31 August 2026
-
 <!-- paragraph-12 -->
 Platform updates
 

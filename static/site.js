@@ -28,12 +28,6 @@ matchMedia('(max-width: 1120px)').addEventListener('change', event => {
   if (event.matches && nav.contains(document.activeElement)) toggle.focus();
 });
 
-const stories = document.querySelectorAll('[data-story]');
-if (stories.length > 1) {
-  stories[0].hidden = true;
-  stories[Math.floor(Math.random() * stories.length)].hidden = false;
-}
-
 const imagePreview = document.querySelector('.image-preview');
 if (imagePreview?.showModal) {
   const caption = imagePreview.querySelector('figcaption');

@@ -73,16 +73,28 @@ GitHub Actions собирает сайт по адресу из настроек
 
 ### GitHub Pages
 
-В HTTPS-блоке Nginx на стороне API разрешите запросы с домена опубликованного сайта. В примере `https://example.org` обозначает origin сайта без завершающей косой черты, а `api.example.test` обозначает веб-сервис, который принимает полные пути `/demo/api/…`.
+Настройте CORS в публичном reverse proxy API. Если сайт доступен с нескольких адресов, перечислите разрешённые origin в `map` и возвращайте один заголовок `Access-Control-Allow-Origin` со значением для текущего запроса. Уберите другие правила, которые добавляют этот заголовок к тем же ответам. В примере `api.example.test` принимает полные пути `/demo/api/…`. Замените адреса сайта на адреса вашей публикации без завершающей косой черты.
 
 ```nginx
+# В контексте http
+map $http_origin $demo_cors_origin {
+    default "";
+    "https://example.org" $http_origin;
+    "https://account.github.io" $http_origin;
+}
+
+# В существующем HTTPS-блоке server для API
 location = /demo/api/challenge {
-    add_header Access-Control-Allow-Origin https://example.org always;
+    proxy_hide_header Access-Control-Allow-Origin;
+    add_header Access-Control-Allow-Origin $demo_cors_origin always;
+    add_header Vary Origin always;
     proxy_pass http://api.example.test;
 }
 
 location = /demo/api/requests {
-    add_header Access-Control-Allow-Origin https://example.org always;
+    proxy_hide_header Access-Control-Allow-Origin;
+    add_header Access-Control-Allow-Origin $demo_cors_origin always;
+    add_header Vary Origin always;
     add_header Access-Control-Allow-Methods POST always;
     add_header Access-Control-Allow-Headers Content-Type always;
     if ($request_method = OPTIONS) { return 204; }
