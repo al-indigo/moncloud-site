@@ -71,16 +71,28 @@
     }
 
     function validateContact(field, force = false) {
-      const message = !field.value.trim() ? contactMessages[field.name] || "" :
-        field.validity.typeMismatch ? "Проверьте адрес почты. Пример: name@company.ru." : "";
+      const value = field.value.trim();
+      let message = "";
+      if (!value) {
+        message = contactMessages[field.name] || "";
+      } else if (field.validity.typeMismatch) {
+        message = "Проверьте адрес почты. Пример: name@company.ru.";
+      } else if (field.name === "phone") {
+        const digits = value.replace(/\D/g, "");
+        if (!/^\+?[\d\s().‑–—-]+$/.test(value) || digits.length < 5 || digits.length > 15) {
+          message = "Укажите полный номер телефона.";
+        }
+      }
       fieldError(field, message, force);
       return message ? field : null;
     }
     function touchContact(event) {
       const field = event.target;
       if (!contacts.includes(field)) return;
-      touched.add(field);
-      validateContact(field);
+      if (field.name !== "phone" || event.type === "focusout" || touched.has(field)) {
+        touched.add(field);
+        validateContact(field);
+      }
       if (contactChannels.includes(field)) validateContactChannels();
     }
     requestForm.addEventListener("input", touchContact);
@@ -140,11 +152,27 @@
       const value = event.target.dataset.date;
       if (!value) return;
       calendarRow.querySelector('[name="date"]').value = value;
+      touched.add(calendarRow.querySelector(".calendar-trigger"));
       calendar.close();
+    });
+
+    function hitsCalendarBackdrop(event) {
+      if (event.target !== calendar) return false;
+      const { left, right, top, bottom } = calendar.getBoundingClientRect();
+      return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+    }
+
+    let pressedBackdrop = false;
+    calendar.addEventListener("pointerdown", event => {
+      pressedBackdrop = hitsCalendarBackdrop(event);
+    });
+    calendar.addEventListener("click", event => {
+      if (pressedBackdrop && hitsCalendarBackdrop(event)) calendar.close();
+      pressedBackdrop = false;
     });
     calendar.addEventListener("close", () => {
       const trigger = calendarRow.querySelector(".calendar-trigger");
-      touched.add(trigger);
+      pressedBackdrop = false;
       validateWindow(calendarRow);
       trigger.focus();
       calendarRow = null;
