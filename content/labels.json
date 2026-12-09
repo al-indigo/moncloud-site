@@ -1,0 +1,60 @@
+{
+  "all_news": "Все новости",
+  "read_press": "Читать на CNews",
+  "documentation": "Документация",
+  "featured_slug": "news/ispras-servers",
+  "breadcrumb_label": "Путь к странице",
+  "breadcrumbs": {
+    "": "Главная",
+    "cloud": "mon.cloud",
+    "cases": "Кейсы",
+    "news": "Новости",
+    "knowledge": "База знаний"
+  },
+  "switch_language": "English",
+  "switch_section": "Open the corresponding section in English",
+  "external_note": "Откроется в новой вкладке",
+  "all_contacts": "Все способы связи",
+  "view_demo": "Демо mon.cloud",
+  "open_image": "Открыть изображение в полном размере",
+  "close_image": "Закрыть изображение",
+  "calculator": {
+    "period_cost": "Ориентировочная стоимость:",
+    "resource_error": "Проверьте количество ВМ, объёмы ресурсов и услуг.",
+    "replace_example": "Заменить текущие группы ВМ примером на три машины?",
+    "copied": "Конфигурация скопирована.",
+    "copy_manually": "Текст выделен. Скопируйте его в почтовое приложение.",
+    "request": "Прошу подготовить КП mon.compute.",
+    "subject": "Запрос КП mon.compute",
+    "period": "Период:",
+    "vm_unit": "ВМ",
+    "ram_unit": "ГиБ RAM",
+    "disk_unit": "ГиБ дисков",
+    "currency": "₽",
+    "service_count": "Позиций услуг:",
+    "empty_estimate": "Добавьте ВМ или услугу, чтобы получить оценку.",
+    "services_heading": "Дополнительные услуги",
+    "service_quantity": "Количество",
+    "usage_quantity": "Объём за период",
+    "quantity_error": "Суммарное количество превышает допустимый предел.",
+    "basis": {
+      "hour": "·ч",
+      "month": "·мес.",
+      "usage": ""
+    },
+    "units": {
+      "vcpu": "vCPU",
+      "gib": "ГиБ",
+      "ip": "IP-адрес",
+      "gateway": "шлюз",
+      "subnet": "подсеть",
+      "cluster": "кластер",
+      "balancer": "балансировщик",
+      "endpoint": "endpoint",
+      "gpu": "GPU",
+      "million_tokens": "1 млн токенов",
+      "thousand_requests": "1 000 запросов",
+      "ten_thousand_requests": "10 000 запросов"
+    }
+  }
+}

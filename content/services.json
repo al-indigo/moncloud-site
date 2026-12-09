@@ -1,0 +1,6 @@
+{
+  "demo_url": "@/demo/",
+  "demo_media_url": "https://demo.moncloud.ru/demo/media/",
+  "demo_request_api": "https://demo.moncloud.ru/demo/api/",
+  "docs_url": "https://docs.moncloud.ru/"
+}

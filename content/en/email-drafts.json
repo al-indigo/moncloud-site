@@ -1,0 +1,41 @@
+{
+  "mail_ai_1": {
+    "subject": "mon.ai pilot",
+    "body": "Hello,\n\nWe would like to discuss a mon.ai pilot.\nScheduler and available GPUs: …\nNumber of teams: …\nExperiment to test: …"
+  },
+  "mail_vdi_2": {
+    "subject": "mon.cloud VDI pilot"
+  },
+  "mail_cloud_4": {
+    "subject": "mon.cloud demo request",
+    "body": "Hello,\n\nWe would like a mon.cloud demo.\nOur project: …\nCurrent infrastructure: …\nScenarios of interest: …"
+  },
+  "mail_compute_5": {
+    "subject": "mon.compute inquiry"
+  },
+  "mail_dc_6": {
+    "subject": "mon.dc rack availability",
+    "body": "Hello,\n\nWe are planning to colocate equipment in Moscow.\nNumber of racks: …\nTotal power load, kW: …\nConnectivity requirements: …\nPreferred start date: …"
+  },
+  "mail_education_7": {
+    "subject": "mon.cloud engineer training"
+  },
+  "mail_labs_8": {
+    "subject": "mon.labs project assessment",
+    "body": "Hello,\n\nWe would like to discuss a systems engineering project.\nCurrent system: …\nConstraint and metric: …\nDesired result: …"
+  },
+  "mail_patents_9": {
+    "subject": "mon.cloud licensing"
+  },
+  "mail_privacy_10": {
+    "subject": "Personal data inquiry"
+  },
+  "mail_secure_11": {
+    "subject": "mon.secure — secure development tools",
+    "body": "Hello,\n\nWe would like to request mon.secure tools in the cloud.\nUse case and tools needed: …\nTechnology stack and build system: …"
+  },
+  "mail_secure_preorder": {
+    "subject": "mon.secure — full environment pre-order",
+    "body": "Hello,\n\nWe would like to pre-order the cloud environment for secure software development.\nOrganization: …\nEnvironment and integration requirements: …"
+  }
+}

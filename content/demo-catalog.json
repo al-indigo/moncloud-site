@@ -1,0 +1,1117 @@
+{
+  "videos": {
+    "bgp-failover": {
+      "file": "bgp-failover.v02.mp4",
+      "title": "Переключение площадок по BGP",
+      "seconds": 272.5,
+      "captions": "bgp-failover.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Две площадки и общий адрес"
+        },
+        {
+          "start": 38,
+          "title": "Настройка BGP-соседства"
+        },
+        {
+          "start": 117,
+          "title": "Анонс адреса и проверка доступа"
+        },
+        {
+          "start": 163,
+          "title": "Переключение маршрута при отказе"
+        }
+      ]
+    },
+    "certificate-authority": {
+      "file": "certificate-authority.v02.mp4",
+      "title": "Собственный центр сертификации (CAaaS)",
+      "seconds": 407.75,
+      "captions": "certificate-authority.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Импорт корневого центра"
+        },
+        {
+          "start": 43,
+          "title": "Выпуск и отзыв TLS-сертификата"
+        },
+        {
+          "start": 138,
+          "title": "Промежуточный центр и проверка цепочки"
+        },
+        {
+          "start": 219,
+          "title": "Сервер ACME и проверка доступа"
+        }
+      ]
+    },
+    "ceph-resilience": {
+      "file": "ceph-resilience.v02.mp4",
+      "title": "Отказоустойчивость Ceph",
+      "seconds": 76.0,
+      "captions": "ceph-resilience.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Отключение диска под нагрузкой"
+        },
+        {
+          "start": 46,
+          "title": "Возврат диска и восстановление копий"
+        }
+      ]
+    },
+    "cloud-installation": {
+      "file": "cloud-installation.v02.mp4",
+      "title": "Установка облака через DCTUI",
+      "seconds": 580.617,
+      "captions": "cloud-installation.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Развёртывание undercloud"
+        },
+        {
+          "start": 34.5,
+          "title": "Узлы, интерфейсы и сети в DCTUI"
+        },
+        {
+          "start": 202,
+          "title": "Установка Ceph"
+        },
+        {
+          "start": 327,
+          "title": "Роли и службы OpenStack"
+        },
+        {
+          "start": 466.5,
+          "title": "Развёртывание через dctl и проверка"
+        }
+      ]
+    },
+    "dns-service": {
+      "file": "dns-service.v02.mp4",
+      "title": "DNS as a Service",
+      "seconds": 357.533,
+      "captions": "dns-service.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "DNS-сервер и ручные записи"
+        },
+        {
+          "start": 79,
+          "title": "Вторичная зона и передача записей"
+        },
+        {
+          "start": 133,
+          "title": "DNS-домен сети и создание ВМ"
+        },
+        {
+          "start": 247,
+          "title": "Проверка автоматических A- и PTR-записей"
+        }
+      ]
+    },
+    "load-balancer-l3-l4": {
+      "file": "load-balancer-l3-l4.v02.mp4",
+      "title": "L3/L4-балансировщик",
+      "seconds": 215.417,
+      "captions": "load-balancer-l3-l4.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Подготовка двух ВМ"
+        },
+        {
+          "start": 28,
+          "title": "Эндпоинт и правила L3/L4"
+        },
+        {
+          "start": 133,
+          "title": "Проверка распределения трафика"
+        }
+      ]
+    },
+    "load-balancer-l7": {
+      "file": "load-balancer-l7.v02.mp4",
+      "title": "L7-балансировщик",
+      "seconds": 224.833,
+      "captions": "load-balancer-l7.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Подготовка HTTP-бэкендов"
+        },
+        {
+          "start": 65,
+          "title": "Создание L7-прокси"
+        },
+        {
+          "start": 107,
+          "title": "TLS, распределение и health check"
+        },
+        {
+          "start": 203,
+          "title": "Проверка ответов двух бэкендов"
+        }
+      ]
+    },
+    "traffic-mirroring": {
+      "file": "traffic-mirroring.v02.mp4",
+      "title": "Зеркалирование трафика",
+      "seconds": 145.5,
+      "captions": "traffic-mirroring.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Исходный трафик и захват пакетов"
+        },
+        {
+          "start": 35,
+          "title": "Создание зеркала"
+        },
+        {
+          "start": 89,
+          "title": "Проверка и смена направления"
+        }
+      ]
+    },
+    "disaster-recovery": {
+      "file": "disaster-recovery.v02.mp4",
+      "title": "Moncloud Disaster Recovery",
+      "seconds": 472.583,
+      "captions": "disaster-recovery.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Настройка репликации"
+        },
+        {
+          "start": 78,
+          "title": "Запуск Failover"
+        },
+        {
+          "start": 136,
+          "title": "Журнал и копирование дисков"
+        },
+        {
+          "start": 257,
+          "title": "Варианты дисков исходных ВМ"
+        },
+        {
+          "start": 397,
+          "title": "Восстановление и запуск ВМ"
+        }
+      ]
+    },
+    "platform-overview": {
+      "file": "moncloud-overview.v03.mp4",
+      "title": "Технический обзор moncloud",
+      "seconds": 384,
+      "captions": "moncloud-overview.v03.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Архитектура и компоненты"
+        },
+        {
+          "start": 123,
+          "title": "Безопасность и ФСТЭК"
+        },
+        {
+          "start": 163,
+          "title": "Балансировка ВМ и автоэвакуация"
+        },
+        {
+          "start": 213,
+          "title": "Оркестратор TOSCA"
+        },
+        {
+          "start": 245,
+          "title": "Amano и сетевые сервисы"
+        }
+      ]
+    },
+    "vdi-wormhole": {
+      "file": "vdi-wormhole.v02.mp4",
+      "title": "Wormhole и Revit",
+      "seconds": 386.218,
+      "captions": "vdi-wormhole.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Подключение к рабочему столу"
+        },
+        {
+          "start": 57,
+          "title": "Revit, два дисплея и настройки видео"
+        },
+        {
+          "start": 203,
+          "title": "Измерение задержки"
+        },
+        {
+          "start": 331.72,
+          "title": "Управление рабочими столами и Debian"
+        }
+      ]
+    },
+    "amano-qos": {
+      "file": "amano-qos.v02.mp4",
+      "title": "QoS в Amano",
+      "seconds": 200.4,
+      "captions": "amano-qos.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Замер без ограничения"
+        },
+        {
+          "start": 25,
+          "title": "Исходящий лимит и проверка"
+        },
+        {
+          "start": 104,
+          "title": "Входящий лимит и повторный замер"
+        }
+      ]
+    },
+    "service-function-chaining": {
+      "file": "service-function-chaining.v02.mp4",
+      "title": "Service Function Chaining",
+      "seconds": 437.042,
+      "captions": "service-function-chaining.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Подготовка ВМ и сети"
+        },
+        {
+          "start": 120,
+          "title": "Сервисная цепочка и интерфейсы"
+        },
+        {
+          "start": 259,
+          "title": "Классификация трафика правилами"
+        },
+        {
+          "start": 360,
+          "title": "Проверка прохождения через сервисную ВМ"
+        }
+      ]
+    },
+    "flow-telemetry": {
+      "file": "flow-telemetry.v02.mp4",
+      "title": "Телеметрия sFlow и IPFIX",
+      "seconds": 141.0,
+      "captions": "flow-telemetry.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Коллекторы и источники метрик"
+        },
+        {
+          "start": 28,
+          "title": "Правило экспорта sFlow и IPFIX"
+        },
+        {
+          "start": 99,
+          "title": "Проверка интерфейсов в Grafana"
+        }
+      ]
+    },
+    "billing-api": {
+      "file": "billing-api.v03.mp4",
+      "title": "API биллинга",
+      "seconds": 35.567,
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Методы REST API и расчёт стоимости"
+        },
+        {
+          "start": 19.133,
+          "title": "Детализация расходов в клиентском интерфейсе"
+        }
+      ],
+      "captions": "billing-api.v03.vtt"
+    },
+    "billing-ui": {
+      "file": "billing-ui.v03.mp4",
+      "title": "Интерфейс биллинга",
+      "seconds": 103.0,
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Стоимость проектов и инстансов"
+        },
+        {
+          "start": 34,
+          "title": "Расчётный период и экспорт"
+        },
+        {
+          "start": 58,
+          "title": "История и детали транзакций"
+        }
+      ],
+      "captions": "billing-ui.v03.vtt"
+    },
+    "colba": {
+      "file": "colba.v02.mp4",
+      "title": "Colba",
+      "seconds": 253.867,
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Создание проекта разметки"
+        },
+        {
+          "start": 37,
+          "title": "Генерация инструкции"
+        },
+        {
+          "start": 101,
+          "title": "Импорт датасета и выборка"
+        },
+        {
+          "start": 137,
+          "title": "Настройка и сравнение агентов"
+        },
+        {
+          "start": 226,
+          "title": "Стратегия и подсчёт согласия"
+        }
+      ]
+    },
+    "vm-resource-monitoring": {
+      "file": "vm-resource-monitoring.v02.mp4",
+      "title": "Мониторинг ресурсов виртуальных машин",
+      "seconds": 70.0,
+      "captions": "vm-resource-monitoring.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Метрики виртуальных машин"
+        },
+        {
+          "start": 22,
+          "title": "Нагрузка, запись и освобождение диска"
+        }
+      ]
+    },
+    "vpn-service": {
+      "file": "vpn-service.v02.mp4",
+      "title": "VPN as a Service",
+      "seconds": 464.5,
+      "captions": "vpn-service.v02.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Развёртывание VPN-сервера"
+        },
+        {
+          "start": 76,
+          "title": "Пользователи, группы и ACL"
+        },
+        {
+          "start": 202,
+          "title": "Подключение сети и VPN-клиента"
+        },
+        {
+          "start": 285,
+          "title": "Отключение и восстановление доступа"
+        },
+        {
+          "start": 342,
+          "title": "Доступ к ВМ без публичного IP"
+        }
+      ]
+    },
+    "michman-kubernetes": {
+      "file": "michman-kubernetes.v01.mp4",
+      "title": "Michman: Kubernetes",
+      "seconds": 137.61,
+      "captions": "michman-kubernetes.v01.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Создание и запуск кластера"
+        },
+        {
+          "start": 77,
+          "title": "Подключение через kubectl"
+        },
+        {
+          "start": 107,
+          "title": "Масштабирование кластера"
+        }
+      ]
+    },
+    "michman-postgresql": {
+      "file": "michman-postgresql.v01.mp4",
+      "title": "Michman: PostgreSQL",
+      "seconds": 183.224,
+      "captions": "michman-postgresql.v01.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Создание PostgreSQL"
+        },
+        {
+          "start": 58,
+          "title": "Параметры сервиса и подключение"
+        },
+        {
+          "start": 95,
+          "title": "Работа с базой через psql"
+        }
+      ]
+    },
+    "mlm": {
+      "file": "mlm.v01.mp4",
+      "title": "Платформа MLM",
+      "seconds": 256.084,
+      "captions": "mlm.v01.vtt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": "Очереди вычислений"
+        },
+        {
+          "start": 23,
+          "title": "Эксперименты и сравнение задач"
+        },
+        {
+          "start": 111,
+          "title": "Ресурсы, журналы и доступ к задачам"
+        },
+        {
+          "start": 168,
+          "title": "Версионирование моделей и данных"
+        },
+        {
+          "start": 210,
+          "title": "Пользователи, группы и SDK"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Базовый обзор платформы",
+      "items": [
+        {
+          "id": "overview",
+          "title": "Технический обзор moncloud",
+          "description": "Архитектура дистрибутива, ключевые компоненты и отличия IaaS, PaaS, VDI и сетевых сервисов.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "platform-overview"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "title": "Установка и безопасность",
+      "items": [
+        {
+          "id": "installer",
+          "title": "Система установки и сопровождения",
+          "description": "Развёртывание облака через DCTUI: настройка узлов, сетей, Ceph и ролей OpenStack.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "cloud-installation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Безопасность и ФСТЭК",
+          "description": "Изолированная сборка, безопасное Linux-ядро, safe GCC, sVirt/SELinux, замкнутая программная среда, ПМДЗ, аудит и статус сертификации.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "introspection",
+          "title": "Интроспекция оборудования и NetBox",
+          "description": "Сбор NIC/MAC, дисков и GPU, выбор системного диска, повторная интроспекция работающих узлов и использование данных при настройке deployment.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iaas",
+      "title": "IaaS и эксплуатация",
+      "items": [
+        {
+          "id": "portal-vm",
+          "title": "Портал самообслуживания и создание ВМ",
+          "description": "Проекты, образы, мощности, диски, сети, security groups, SSH-ключи / пароли и получение готовой машины.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "ha",
+          "title": "Балансировка, отказоустойчивость и автоэвакуация",
+          "description": "Политики размещения и перенос нагрузки, реакция на сбои гипервизоров, сквозной журнал событий, отложенные и повторяющиеся задания.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "billing-ui",
+          "title": "Интерфейс биллинга",
+          "description": "Учёт потребления облачных ресурсов через веб-интерфейс.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "billing-ui"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "billing-api",
+          "title": "API биллинга",
+          "description": "Получение данных об использовании ресурсов через API.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "billing-api"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "title": "Отказоустойчивость Ceph",
+          "description": "Отключение диска под нагрузкой и восстановление копий после его возврата.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "ceph-resilience"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "storage-external",
+          "title": "SAN и внешние СХД",
+          "description": "Подключение внешних массивов и работа с СХД без актуального OpenStack-драйвера.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "vm-monitoring",
+          "title": "Мониторинг ресурсов ВМ",
+          "description": "Нагрузка и занятость диска внутри виртуальных машин на трёх узлах.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "vm-resource-monitoring"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "disaster-recovery",
+          "title": "Moncloud Disaster Recovery",
+          "description": "Репликация виртуальных машин и восстановление в другом облаке.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "disaster-recovery"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vdi",
+      "title": "Рабочие столы",
+      "items": [
+        {
+          "id": "vdi-pro",
+          "title": "Виртуальные рабочие столы Wormhole",
+          "description": "Revit на двух мониторах, измерение задержки, управление рабочими столами и подключение к Debian.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "vdi-wormhole"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vdi-office",
+          "title": "VDI для офисной работы",
+          "description": "Windows/Linux рабочие столы, RDP, пулы, подготовленные образы, персональные пользовательские диски и жизненный цикл рабочих мест.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "title": "PaaS, ML и безопасная разработка",
+      "items": [
+        {
+          "id": "managed-paas",
+          "title": "Управляемые PaaS-сервисы",
+          "description": "Управляемые сервисы поверх TOSCA-оркестратора: Kubernetes, PostgreSQL и другие сервисы с упрощённым пользовательским сценарием.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "michman-kubernetes",
+          "title": "Michman: Kubernetes",
+          "description": "Создание кластера, проверка узлов через kubectl и масштабирование.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "michman-kubernetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "michman-postgresql",
+          "title": "Michman: PostgreSQL",
+          "description": "Развёртывание PostgreSQL в веб-интерфейсе, подключение и работа с базой через psql.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "michman-postgresql"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mlm",
+          "title": "Платформа MLM",
+          "description": "Очереди вычислений и GPU, сравнение экспериментов, версии моделей и совместный доступ к задачам.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "mlm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kolba",
+          "title": "Colba",
+          "description": "Среда коллективной разметки данных для подготовки датасетов",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "colba"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rbpo",
+          "title": "Среда разработки безопасного программного обеспечения",
+          "description": "Процессы РБПО и связка инструментов анализа кода, зависимостей и динамического анализа.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Сеть и NFV",
+      "items": [
+        {
+          "id": "amano-demo",
+          "title": "QoS в Amano",
+          "description": "Настройка лимитов входящего и исходящего трафика виртуальной машины и проверка скорости через iperf3.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": [
+                "amano-qos"
+              ]
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "vpn",
+          "title": "VPN as a Service",
+          "description": "Клиентский и site-to-site режимы, несколько протоколов, пользователи и группы, ACL/QoS, LDAP/RADIUS/AD/Keystone.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "vpn-service"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sfc",
+          "title": "Service Function Chaining",
+          "description": "Создание сервисной цепочки, настройка правил классификации и проверка прохождения трафика через сервисную ВМ.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "service-function-chaining"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tram",
+          "title": "Зеркалирование трафика",
+          "description": "Копирование трафика с выбранных портов и передача пакетов в локальный или удалённый коллектор.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "traffic-mirroring"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flow-telemetry",
+          "title": "Потоковая телеметрия",
+          "description": "Выборочная агрегация IPFIX и sFlow по портам, сетям, подсетям и проектам.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "flow-telemetry"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dns",
+          "title": "DNS as a Service",
+          "description": "Первичные и вторичные DNS-зоны, ручные записи и автоматические A- и PTR-записи для ВМ.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "dns-service"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nfv-offload",
+          "title": "Аппаратный Offload сетевых функций",
+          "description": "Демонстрационный блок по аппаратному offload сетевой обработки и разгрузке вычислительных узлов.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": []
+            }
+          ]
+        },
+        {
+          "id": "load-balancers",
+          "title": "Балансировщик L3/L4",
+          "description": "Создание эндпоинта и распределение трафика на сетевом и транспортном уровнях.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "load-balancer-l3-l4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "load-balancer-l7",
+          "title": "Балансировщик L7",
+          "description": "Настройка HTTP/HTTPS-прокси, бэкендов и проверки их доступности.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": [
+                "load-balancer-l7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "certificate-center",
+          "title": "Центр управления сертификатами",
+          "description": "Выпуск, хранение, ротация и использование сертификатов облачными сервисами.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "certificate-authority"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bgp-dr",
+          "title": "BGP и перенос сервисов между площадками",
+          "description": "Анонс общего IP-адреса и переключение маршрута между двумя площадками при отказе.",
+          "modes": [
+            {
+              "id": "short",
+              "label": "Коротко",
+              "clips": []
+            },
+            {
+              "id": "long",
+              "label": "Подробно",
+              "clips": [
+                "bgp-failover"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discussion",
+      "title": "Обсуждение",
+      "items": [
+        {
+          "id": "questions",
+          "title": "Вопросы и техническая дискуссия",
+          "description": "Обсудите свой сценарий на живом демо с командой moncloud.",
+          "modes": [
+            {
+              "id": "include",
+              "label": "Смотреть",
+              "clips": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "title": "Развернуть частное облако",
+      "description": "Установка, наблюдение за ВМ и учёт потребления",
+      "topics": [
+        "installer",
+        "vm-monitoring",
+        "billing-ui",
+        "billing-api"
+      ]
+    },
+    {
+      "title": "Пережить отказ",
+      "description": "От отказа диска до восстановления на другой площадке",
+      "topics": [
+        "storage",
+        "bgp-dr",
+        "disaster-recovery"
+      ]
+    },
+    {
+      "title": "Подключить удалённую команду",
+      "description": "Доступ по VPN, Windows с Revit и Debian",
+      "topics": [
+        "vpn",
+        "vdi-pro"
+      ]
+    },
+    {
+      "title": "Опубликовать веб-приложение",
+      "description": "DNS, TLS и распределение нагрузки",
+      "topics": [
+        "dns",
+        "certificate-center",
+        "load-balancers",
+        "load-balancer-l7",
+        "tram",
+        "flow-telemetry"
+      ]
+    },
+    {
+      "title": "PaaS",
+      "description": "Развёртывание Kubernetes и PostgreSQL в Michman",
+      "topics": [
+        "michman-kubernetes",
+        "michman-postgresql"
+      ]
+    },
+    {
+      "title": "AI",
+      "description": "Эксперименты и модели в MLM, разметка данных в Colba",
+      "topics": [
+        "mlm",
+        "kolba"
+      ]
+    }
+  ]
+}

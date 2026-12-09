@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="@@language@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<meta name="description" content="@@description@@">
+<meta name="robots" content="@@robots@@">
+<meta property="og:site_name" content="@@site_name@@">
+<meta property="og:title" content="@@title@@">
+<meta property="og:description" content="@@description@@">
+<meta property="og:type" content="@@og_type@@">
+<meta property="og:locale" content="@@og_locale@@">
+<meta property="og:url" content="@@url@@">
+<meta property="og:image" content="@@share_url@@">
+<meta property="og:image:width" content="@@share_width@@">
+<meta property="og:image:height" content="@@share_height@@">
+<meta property="og:image:alt" content="@@share_alt@@">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@@title@@">
+<meta name="twitter:description" content="@@description@@">
+<meta name="twitter:image" content="@@share_url@@">
+<meta name="twitter:image:alt" content="@@share_alt@@">
+<link rel="canonical" href="@@url@@">
+@@alternates@@
+<link rel="icon" type="image/png" href="@/assets/site-icon.png">
+<link rel="stylesheet" href="@/style.css">
+<script defer src="@/site.js"></script>
+<!-- Yandex.Metrika counter -->
+<script>
+  (function (window, document, url) {
+    window.ym = window.ym || function () {
+      (window.ym.a = window.ym.a || []).push(arguments);
+    };
+    window.ym.l = Date.now();
+    for (const script of document.scripts) {
+      if (script.src === url) return;
+    }
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = url;
+    document.head.appendChild(script);
+  })(window, document, 'https://mc.yandex.ru/metrika/tag.js?id=104164147');
+
+  ym(104164147, 'init', {ssr: true, webvisor: @@metrika_webvisor@@, clickmap: true, accurateTrackBounce: true, trackLinks: true});
+</script>
+@@schema@@@@page_assets@@
+</head>
+<body>
+<noscript><img src="https://mc.yandex.ru/watch/104164147" style="position:absolute; left:-9999px" alt=""></noscript>
+<span id="external-link-note" class="sr-only">@@external_note@@</span>
+@@nav@@
+<main id="main" tabindex="-1">@@breadcrumbs@@@@body@@</main>
+@@footer@@@@image_preview@@
+</body>
+</html>

@@ -1,0 +1,116 @@
+<header class="shell pagehead product-head">
+  <div>
+    <p class="kicker">{{paragraph-1}}</p><h1>{{heading-1}}</h1><p class="lead">{{description}}</p>
+    <div class="product-actions">
+      <a class="btn" href="{{url-1}}">{{link-1}}</a><a class="rowlink" href="{{compare-url}}">{{compare-label}}</a>
+    </div>
+  </div>
+  <div class="product-glyph" aria-hidden="true"><img src="@/assets/mon.compute-sign.svg" alt=""></div>
+</header>
+<section class="shell section product-section">
+  <h2>{{section-1}}</h2><div class="grid product-grid">
+    <article class="card"><h3>{{subheading-1}}</h3><p>{{paragraph-2}}</p></article>
+    <article class="card"><h3>{{subheading-2}}</h3><p>{{paragraph-3}}</p></article>
+    <article class="card"><h3>{{subheading-3}}</h3><p>{{paragraph-4}}</p></article>
+  </div>
+</section>
+<section class="shell section product-section" id="configurator" aria-labelledby="configurator-title">
+  <h2 id="configurator-title">{{section-2}}</h2><p>{{paragraph-5}}</p>
+  <form class="configurator" id="vm-config" data-email="@@email@@" data-pricing="@@compute_pricing@@" data-calculator-labels="@@calculator_labels@@" novalidate hidden>
+    <div class="config-builder">
+      <div id="vm-rows"></div>
+      <p class="config-empty" data-no-vms hidden>{{no-vms}}</p>
+      <div class="config-tools">
+        <button class="secondary" type="button" data-add><span aria-hidden="true">+</span>{{button-2}}</button>
+        <button class="config-example" type="button" data-example>{{button-3}}</button>
+      </div>
+      <details class="config-services">
+        <summary>{{services-title}}</summary>
+        <div class="service-picker">
+          <div class="service-fields">
+            <label>{{service-category}}<select data-category></select></label>
+            <label>{{service-label}}<select data-service></select></label>
+          </div>
+          <p class="item-note" data-service-note hidden></p>
+          <div class="service-quantity">
+            <label><span data-draft-label></span><input data-draft-quantity type="number" min="0" max="999999999" step="any" inputmode="decimal" value="1"></label>
+            <button type="button" class="secondary" data-add-service>{{add-service}}</button>
+          </div>
+          <p class="item-note" data-service-preview></p>
+        </div>
+        <div class="service-list" data-services></div>
+      </details>
+    </div>
+    <template id="vm-template">
+      <fieldset class="vm-fields">
+        <legend>{{legend-1}} <span data-number></span></legend>
+        <div class="vm-inputs">
+          <label>{{label-1}}<input data-field="cpu" type="number" min="1" max="99999" step="1" inputmode="numeric" required></label>
+          <label>{{label-2}}<input data-field="ram" type="number" min="1" max="99999" step="1" inputmode="numeric" required></label>
+          <label>{{label-3}}<input data-field="disk" type="number" min="0" max="99999" step="1" inputmode="numeric" required></label>
+          <label>{{label-4}}<input data-field="qty" type="number" min="1" max="99999" step="1" inputmode="numeric" required></label>
+        </div>
+        <details class="vm-options">
+          <summary>{{vm-options}}</summary>
+          <div class="vm-option-fields">
+            <label>{{cpu-profile}}<select data-field="cpuProfile"></select><span class="item-note" data-cpu-note hidden></span></label>
+            <label>{{disk-class}}<select data-field="diskClass"></select><span class="item-note" data-disk-note hidden></span></label>
+          </div>
+        </details>
+        <div class="vm-footer">
+          <p data-row-cost hidden>{{subtotal-label}} <strong></strong></p>
+          <button type="button" class="remove-vm" data-remove hidden>{{button-1}}</button>
+        </div>
+      </fieldset>
+    </template>
+    <template id="service-template">
+      <fieldset class="service-item">
+        <legend data-service-name></legend>
+        <p class="item-note" data-item-note hidden></p>
+        <div class="service-item-quantity"><label><span data-quantity-label></span><input data-quantity type="number" min="0" max="999999999" step="any" inputmode="decimal" required></label></div>
+        <div class="vm-footer">
+          <p data-row-cost>{{subtotal-label}} <strong></strong></p>
+          <button type="button" class="remove-vm" data-remove-service>{{remove-service}}</button>
+        </div>
+      </fieldset>
+    </template>
+    <section class="config-estimate" aria-labelledby="config-estimate-title">
+      <h3 id="config-estimate-title">{{estimate-label}}</h3>
+      <div class="calc-feedback" aria-live="polite">
+        <p data-price></p><p data-totals></p><p class="calc-error" data-price-error hidden></p>
+      </div>
+      <label>{{label-6}}<select id="vm-period">
+        <option value="1">{{option-1}}</option><option value="24">{{option-2}}</option>
+        <option value="730" selected>{{option-3}}</option><option value="8760">{{option-4}}</option>
+      </select></label>
+      <p class="config-disclaimer">{{price-disclaimer}}</p>
+      <div class="config-actions">
+        <button type="submit" class="btn">{{button-4}}</button>
+        <button type="button" class="secondary" data-copy>{{copy-button}}</button>
+      </div>
+      <p class="config-note">{{paragraph-6}}</p>
+      <p class="config-note" data-copy-status role="status"></p>
+      <div data-copy-fallback hidden><label>{{copy-label}}<textarea rows="5" readonly></textarea></label></div>
+    </section>
+  </form>
+  <noscript><p>{{paragraph-7}} <a class="rowlink" href="{{url-2}}">{{link-2}}</a>{{text-1}}</p></noscript>
+  <script src="@/calculator.js" defer></script>
+</section>
+<section class="shell section product-section">
+  <h2>{{section-3}}</h2><p>{{paragraph-8}}</p>
+</section>
+<section class="shell section product-section">
+  <h2>{{section-4}}</h2>
+  <div class="product-faq">
+    <details><summary>{{question-1}}</summary><p>{{paragraph-9}}</p></details>
+    <details><summary>{{question-2}}</summary><p>{{paragraph-10}}</p></details>
+    <details><summary>{{question-3}}</summary><p>{{paragraph-11}}</p></details>
+  </div>
+</section>
+<section class="shell section product-section">
+  <h2>{{section-5}}</h2>
+  <div class="product-actions">
+    <a class="rowlink" href="{{url-3}}">{{link-3}}</a>
+    <a class="rowlink" href="@/contacts/">@@all_contacts@@</a>
+  </div>
+</section>

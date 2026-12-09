@@ -1,0 +1,13 @@
+{
+  "site_name": "mon.core",
+  "alternate_name": "moncloud",
+  "share_image": {
+    "path": "assets/share-preview.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": {
+      "ru": "mon.core — облачная инфраструктура и системное ПО",
+      "en": "mon.core — cloud infrastructure and software"
+    }
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "hoursPerMonth": 730,
+  "defaultVm": {
+    "cpu": 2,
+    "cpuProfile": "cpu2",
+    "ram": 4,
+    "disk": 40,
+    "diskClass": "blockSSD",
+    "qty": 1
+  },
+  "cpuProfiles": [
+    "cpu2",
+    "cpu1",
+    "cpu4",
+    "cpu8"
+  ],
+  "systemDisks": [
+    "blockSSD",
+    "blockHDD",
+    "localNVMe",
+    "localSSD",
+    "localHDD",
+    "blockNVMe",
+    "localPremium"
+  ],
+  "serviceGroups": [
+    {
+      "label": {
+        "ru": "Часто добавляют",
+        "en": "Popular add-ons"
+      },
+      "items": [
+        "ipv4",
+        "blockSSD",
+        "s3",
+        "backupCinder",
+        "vpn"
+      ]
+    },
+    {
+      "label": {
+        "ru": "Сеть и VPN",
+        "en": "Networking and VPN"
+      },
+      "items": [
+        "ipv4",
+        "vpn",
+        "subnet",
+        "egress"
+      ]
+    },
+    {
+      "label": {
+        "ru": "Диски, NFS и S3",
+        "en": "Disks, NFS and S3"
+      },
+      "items": [
+        "blockSSD",
+        "blockHDD",
+        "blockNVMe",
+        "s3",
+        "nfs"
+      ]
+    },
+    {
+      "label": {
+        "ru": "Резервное копирование",
+        "en": "Backup"
+      },
+      "items": [
+        "backupCinder",
+        "backupS3",
+        "snapshot"
+      ]
+    },
+    {
+      "label": {
+        "ru": "Kubernetes и управляемые сервисы",
+        "en": "Kubernetes and managed services"
+      },
+      "items": [
+        "k8sDev",
+        "k8sHA",
+        "k8sLB",
+        "maas"
+      ]
+    },
+    {
+      "label": {
+        "ru": "GPU",
+        "en": "GPUs"
+      },
+      "items": [
+        "a100",
+        "blackwell",
+        "b580"
+      ]
+    },
+    {
+      "label": {
+        "ru": "Модели ИИ и API",
+        "en": "AI models and APIs"
+      },
+      "items": [
+        "llm8in",
+        "llm8out",
+        "llm32in",
+        "llm32out",
+        "llm70in",
+        "llm70out",
+        "embed",
+        "rerank"
+      ]
+    },
+    {
+      "label": {
+        "ru": "Операции S3",
+        "en": "S3 operations"
+      },
+      "items": [
+        "s3put",
+        "s3get"
+      ]
+    }
+  ],
+  "items": {
+    "cpu1": {
+      "label": {
+        "ru": "Dedicated 1:1",
+        "en": "Dedicated 1:1"
+      },
+      "rate": 2.452054794520548,
+      "basis": "hour",
+      "unit": "vcpu"
+    },
+    "cpu2": {
+      "label": {
+        "ru": "Standard 2:1",
+        "en": "Standard 2:1"
+      },
+      "rate": 1.4931506849315068,
+      "basis": "hour",
+      "unit": "vcpu"
+    },
+    "cpu4": {
+      "label": {
+        "ru": "Shared 4:1",
+        "en": "Shared 4:1"
+      },
+      "rate": 1.082191780821918,
+      "basis": "hour",
+      "unit": "vcpu",
+      "note": {
+        "ru": "Без гарантии выделенного ядра.",
+        "en": "No dedicated core guarantee."
+      }
+    },
+    "cpu8": {
+      "label": {
+        "ru": "Economy 8:1",
+        "en": "Economy 8:1"
+      },
+      "rate": 0.8082191780821918,
+      "basis": "hour",
+      "unit": "vcpu",
+      "note": {
+        "ru": "Для низкой постоянной нагрузки.",
+        "en": "For consistently light workloads."
+      }
+    },
+    "ram": {
+      "label": {
+        "ru": "RAM",
+        "en": "RAM"
+      },
+      "rate": 0.4383561643835616,
+      "basis": "hour",
+      "unit": "gib"
+    },
+    "localNVMe": {
+      "label": {
+        "ru": "Local NVMe",
+        "en": "Local NVMe"
+      },
+      "rate": 12.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Доступен на узлах с отдельными дисками для ВМ.",
+        "en": "Available on hosts with separate VM disks."
+      }
+    },
+    "localSSD": {
+      "label": {
+        "ru": "Local SSD",
+        "en": "Local SSD"
+      },
+      "rate": 8.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "По наличию.",
+        "en": "Subject to availability."
+      }
+    },
+    "localHDD": {
+      "label": {
+        "ru": "Local HDD",
+        "en": "Local HDD"
+      },
+      "rate": 4.5,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "По наличию.",
+        "en": "Subject to availability."
+      }
+    },
+    "localPremium": {
+      "label": {
+        "ru": "Local NVMe High IOPS",
+        "en": "Local NVMe High IOPS"
+      },
+      "rate": 18.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Планируемая опция. Характеристики уточняются после тестирования.",
+        "en": "Planned option. Specifications depend on testing."
+      }
+    },
+    "blockSSD": {
+      "label": {
+        "ru": "Cinder SSD",
+        "en": "Cinder SSD"
+      },
+      "rate": 13.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Доступность SSD-пула уточняется.",
+        "en": "SSD pool availability must be confirmed."
+      }
+    },
+    "blockHDD": {
+      "label": {
+        "ru": "Cinder HDD",
+        "en": "Cinder HDD"
+      },
+      "rate": 7.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Планируемая опция с ограничением IOPS.",
+        "en": "Planned option with an IOPS limit."
+      }
+    },
+    "blockNVMe": {
+      "label": {
+        "ru": "Cinder NVMe",
+        "en": "Cinder NVMe"
+      },
+      "rate": 24.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Планируемая опция. Требуется отдельный пул NVMe.",
+        "en": "Planned option requiring a separate NVMe pool."
+      }
+    },
+    "ipv4": {
+      "label": {
+        "ru": "Публичный IPv4",
+        "en": "Public IPv4"
+      },
+      "rate": 390,
+      "basis": "month",
+      "unit": "ip"
+    },
+    "vpn": {
+      "label": {
+        "ru": "VPN as a Service · Basic",
+        "en": "VPN as a Service · Basic"
+      },
+      "rate": 5490,
+      "basis": "month",
+      "unit": "gateway",
+      "note": {
+        "ru": "Включены 2 vCPU, 4 ГиБ RAM, 10 ГиБ Cinder SSD и один IPv4. Резервирование шлюза не предусмотрено.",
+        "en": "Includes 2 vCPUs, 4 GiB RAM, 10 GiB of Cinder SSD and one IPv4 address. No gateway redundancy."
+      }
+    },
+    "subnet": {
+      "label": {
+        "ru": "Публичная подсеть /29",
+        "en": "Public /29 subnet"
+      },
+      "rate": 2390,
+      "basis": "month",
+      "unit": "subnet",
+      "note": {
+        "ru": "По запросу. Маршрутизация и доступность уточняются.",
+        "en": "On request. Routing and availability must be confirmed."
+      }
+    },
+    "egress": {
+      "label": {
+        "ru": "Интернет-трафик сверх лимита",
+        "en": "Internet egress above the allowance"
+      },
+      "rate": 2.0,
+      "basis": "usage",
+      "unit": "gib",
+      "note": {
+        "ru": "Планируемая опция. Укажите объём сверх лимита за выбранный период.",
+        "en": "Planned option. Enter egress above the allowance for the selected period."
+      }
+    },
+    "s3": {
+      "label": {
+        "ru": "S3 Standard",
+        "en": "S3 Standard"
+      },
+      "rate": 3.2,
+      "basis": "month",
+      "unit": "gib"
+    },
+    "nfs": {
+      "label": {
+        "ru": "NFS",
+        "en": "NFS"
+      },
+      "rate": 5.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Планируемая опция. SLA и лимиты согласовываются.",
+        "en": "Planned option. SLA and limits are agreed separately."
+      }
+    },
+    "backupCinder": {
+      "label": {
+        "ru": "Backup Cinder",
+        "en": "Backup Cinder"
+      },
+      "rate": 4.5,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Укажите физически хранимый объём.",
+        "en": "Enter the amount of data physically stored."
+      }
+    },
+    "backupS3": {
+      "label": {
+        "ru": "Backup S3",
+        "en": "Backup S3"
+      },
+      "rate": 3.8,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Укажите физически хранимый объём.",
+        "en": "Enter the amount of data physically stored."
+      }
+    },
+    "snapshot": {
+      "label": {
+        "ru": "Снимки · дополнительный объём",
+        "en": "Snapshots · additional storage"
+      },
+      "rate": 14.9,
+      "basis": "month",
+      "unit": "gib",
+      "note": {
+        "ru": "Учитывается объём инкрементальных блоков.",
+        "en": "Enter the size of the incremental blocks."
+      }
+    },
+    "k8sDev": {
+      "label": {
+        "ru": "Kubernetes Dev · управление",
+        "en": "Kubernetes Dev · cluster management"
+      },
+      "rate": 4900,
+      "basis": "month",
+      "unit": "cluster",
+      "note": {
+        "ru": "Управляющий контур включён. Рабочие ВМ и тома рассчитываются отдельно.",
+        "en": "The control plane is included. Worker VMs and volumes are priced separately."
+      }
+    },
+    "k8sHA": {
+      "label": {
+        "ru": "Kubernetes HA · управление",
+        "en": "Kubernetes HA · cluster management"
+      },
+      "rate": 14900,
+      "basis": "month",
+      "unit": "cluster",
+      "note": {
+        "ru": "Управляющий контур включён. Рабочие ВМ и тома рассчитываются отдельно.",
+        "en": "The control plane is included. Worker VMs and volumes are priced separately."
+      }
+    },
+    "k8sLB": {
+      "label": {
+        "ru": "Kubernetes L4 Load Balancer",
+        "en": "Kubernetes L4 Load Balancer"
+      },
+      "rate": 2490,
+      "basis": "month",
+      "unit": "balancer",
+      "note": {
+        "ru": "Дополнительный IPv4 рассчитывается отдельно.",
+        "en": "An additional IPv4 address is priced separately."
+      }
+    },
+    "maas": {
+      "label": {
+        "ru": "Model as a Service · выделенный endpoint",
+        "en": "Model as a Service · dedicated endpoint"
+      },
+      "rate": 7900,
+      "basis": "month",
+      "unit": "endpoint",
+      "note": {
+        "ru": "Планируемая опция. GPU, CPU и RAM рассчитываются отдельно.",
+        "en": "Planned option. GPU, CPU and RAM are priced separately."
+      }
+    },
+    "a100": {
+      "label": {
+        "ru": "NVIDIA A100 80 GB, целая карта",
+        "en": "NVIDIA A100 80 GB · full GPU"
+      },
+      "rate": 370,
+      "basis": "hour",
+      "unit": "gpu",
+      "note": {
+        "ru": "CPU и RAM рассчитываются отдельно.",
+        "en": "CPU and RAM are priced separately."
+      }
+    },
+    "blackwell": {
+      "label": {
+        "ru": "RTX PRO 6000 Blackwell 96 GB, целая карта",
+        "en": "RTX PRO 6000 Blackwell 96 GB · full GPU"
+      },
+      "rate": 390,
+      "basis": "hour",
+      "unit": "gpu",
+      "note": {
+        "ru": "Планируемая опция. CPU и RAM рассчитываются отдельно.",
+        "en": "Planned option. CPU and RAM are priced separately."
+      }
+    },
+    "b580": {
+      "label": {
+        "ru": "Intel Arc B580 12 GB, целая карта",
+        "en": "Intel Arc B580 12 GB · full GPU"
+      },
+      "rate": 79,
+      "basis": "hour",
+      "unit": "gpu",
+      "note": {
+        "ru": "Экспериментальная опция. CPU и RAM рассчитываются отдельно.",
+        "en": "Experimental option. CPU and RAM are priced separately."
+      }
+    },
+    "llm8in": {
+      "label": {
+        "ru": "LLM 7–8B · входные токены",
+        "en": "LLM 7–8B · input tokens"
+      },
+      "rate": 500,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Оценка до завершения нагрузочных испытаний.",
+        "en": "Estimate pending load testing."
+      }
+    },
+    "llm8out": {
+      "label": {
+        "ru": "LLM 7–8B · выходные токены",
+        "en": "LLM 7–8B · output tokens"
+      },
+      "rate": 4500,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Оценка до завершения нагрузочных испытаний.",
+        "en": "Estimate pending load testing."
+      }
+    },
+    "llm32in": {
+      "label": {
+        "ru": "LLM 14–32B · входные токены",
+        "en": "LLM 14–32B · input tokens"
+      },
+      "rate": 1300,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Оценка до завершения нагрузочных испытаний.",
+        "en": "Estimate pending load testing."
+      }
+    },
+    "llm32out": {
+      "label": {
+        "ru": "LLM 14–32B · выходные токены",
+        "en": "LLM 14–32B · output tokens"
+      },
+      "rate": 12500,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Оценка до завершения нагрузочных испытаний.",
+        "en": "Estimate pending load testing."
+      }
+    },
+    "llm70in": {
+      "label": {
+        "ru": "LLM ~70B · входные токены",
+        "en": "LLM ~70B · input tokens"
+      },
+      "rate": 4000,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Оценка до завершения нагрузочных испытаний.",
+        "en": "Estimate pending load testing."
+      }
+    },
+    "llm70out": {
+      "label": {
+        "ru": "LLM ~70B · выходные токены",
+        "en": "LLM ~70B · output tokens"
+      },
+      "rate": 36000,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Оценка до завершения нагрузочных испытаний.",
+        "en": "Estimate pending load testing."
+      }
+    },
+    "embed": {
+      "label": {
+        "ru": "Embeddings",
+        "en": "Embeddings"
+      },
+      "rate": 290,
+      "basis": "usage",
+      "unit": "million_tokens",
+      "note": {
+        "ru": "Тестовая ставка.",
+        "en": "Trial rate."
+      }
+    },
+    "rerank": {
+      "label": {
+        "ru": "Reranking",
+        "en": "Reranking"
+      },
+      "rate": 25,
+      "basis": "usage",
+      "unit": "thousand_requests",
+      "note": {
+        "ru": "Тестовая ставка.",
+        "en": "Trial rate."
+      }
+    },
+    "s3put": {
+      "label": {
+        "ru": "S3 PUT",
+        "en": "S3 PUT"
+      },
+      "rate": 0.57,
+      "basis": "usage",
+      "unit": "thousand_requests"
+    },
+    "s3get": {
+      "label": {
+        "ru": "S3 GET",
+        "en": "S3 GET"
+      },
+      "rate": 0.46,
+      "basis": "usage",
+      "unit": "ten_thousand_requests"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<a class="skip" href="#main">{{skip-label}}</a>
+<header class="site-nav" id="top">
+  <div class="shell nav-inner">
+    <a href="@/" class="brand"><img src="@/assets/mon.core.svg" alt="{{home-label}}"></a>
+    <div class="nav-menu">
+      <button type="button" id="navtoggle" aria-expanded="false" aria-controls="navlinks">{{menu-label}}</button>
+      <nav id="navlinks" aria-label="{{nav-label}}">
+        <a href="@/#solutions" data-nav="offers">{{offers-label}}</a>
+        <a href="@/cases/" data-nav="cases">{{cases-label}}</a>
+        <a href="@/news/" data-nav="news">{{news-label}}</a>
+        <a href="@/knowledge/" data-nav="knowledge">{{knowledge-label}}</a>
+        <a href="@/patents/" data-nav="patents">{{licenses-label}}</a>
+        <a href="@/contacts/" data-nav="contacts">{{contacts-label}}</a>
+      </nav>
+    </div>
+    <div class="nav-tools">
+      <a class="nav-docs" href="@@docs_url@@">{{docs-label}}</a>
+      <a class="btn nav-demo" href="@@demo_url@@" data-nav="demo">{{demo-label}}</a>
+      @@language_switch@@
+    </div>
+  </div>
+</header>

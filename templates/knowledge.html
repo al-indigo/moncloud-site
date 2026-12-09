@@ -1,0 +1,43 @@
+<header class="shell pagehead knowledge-head">
+  <h1>{{heading-1}}</h1>
+  <p class="lead">{{description}}</p>
+</header>
+<div class="shell knowledge-layout">
+  <nav class="knowledge-nav" aria-label="{{navigation}}">
+    <p>{{navigation}}</p>
+    <ul>
+      <li><a href="#documentation">{{documentation}}</a></li>
+      <li><a href="#education">{{education}}</a></li>
+      <li><a href="#licenses">{{licenses}}</a></li>
+      <li><a href="#publications">{{publications}}</a></li>
+      <li><a href="#technologies">{{technologies}}</a></li>
+    </ul>
+  </nav>
+  <div class="knowledge-sections">
+    <section id="documentation" aria-labelledby="documentation-title">
+      <h2 id="documentation-title">{{documentation}}</h2>
+      <p>{{documentation-description}}</p>
+      <ul class="knowledge-links">
+        <li><a class="btn" href="@@docs_url@@">{{open-docs}}</a></li>
+        <li><a class="rowlink" href="@/knowledge/cloud-or-compute/">{{comparison}}</a></li>
+      </ul>
+    </section>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">{{education}}</h2>
+      @@education_body@@
+    </section>
+    <section id="licenses" aria-labelledby="licenses-title">
+      <h2 id="licenses-title">{{licenses}}</h2>
+      @@patents_body@@
+    </section>
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">{{publications}}</h2>
+      @@articles_body@@
+    </section>
+    <section id="technologies" aria-labelledby="technologies-title">
+      <h2 id="technologies-title">{{technologies}}</h2>
+      <p>{{technologies-description}}</p>
+      @@repositories_body@@
+    </section>
+  </div>
+</div>

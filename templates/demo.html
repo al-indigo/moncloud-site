@@ -1,0 +1,140 @@
+<header class="shell pagehead">
+  <h1>{{heading}}</h1>
+  <p class="lead">{{description}} <a class="rowlink" href="#live-demo">{{live-link}}</a></p>
+</header>
+<div class="shell demo-center section" lang="ru" data-media-base="@@demo_media_url@@">
+  @@demo_sprite@@
+    <section id="player" class="player-panel" aria-labelledby="player-title" hidden>
+      <div class="player-header">
+        <div>
+          <p id="chapter-position" class="chapter-position"></p>
+          <h2 id="player-title" tabindex="-1">Видеодемо</h2>
+        </div>
+        <button class="text-button" id="close-player" type="button">К подборке</button>
+      </div>
+      <div class="player-layout">
+        <div class="playback" id="playback">
+          <video id="video" controls playsinline preload="metadata" aria-label="Видеодемо moncloud"></video>
+        </div>
+        <div class="chapters">
+          <h3>Главы</h3>
+          <ol id="chapter-list"></ol>
+        </div>
+      </div>
+      <p id="player-feedback" class="player-feedback" role="status"></p>
+    </section>
+
+    <section id="constructor" class="constructor" aria-label="Подборка видеодемо">
+      <div id="catalog-fallback">
+        <h2>Видеодемонстрации</h2>
+        @@demo_fallback@@
+      </div>
+      <div class="builder" id="catalog-builder" hidden>
+        <div class="recipes">
+          <h2>Готовые сценарии</h2>
+          <div class="recipe-list" id="recipes"></div>
+        </div>
+        <div class="selection-slot" id="selection-slot">
+          <aside class="selection" id="selection" aria-labelledby="selection-title">
+            <div class="selection-head">
+              <h2 id="selection-title" tabindex="-1">Ваша подборка</h2>
+              <button class="text-button" id="reset" type="button" disabled>Очистить</button>
+            </div>
+            <p id="selection-count" class="selection-count" aria-live="polite"></p>
+            <button class="button primary start-button" id="start" type="button" disabled>Смотреть подборку</button>
+            <p class="selection-help">Добавляйте и убирайте темы в каталоге<span class="selection-direction"> слева</span>. Для встречи с командой <a href="#live-demo">запишитесь на живое демо</a>.</p>
+          </aside>
+        </div>
+        <div class="catalog-heading">
+          <h2 id="catalog-title">Все темы</h2>
+          <p id="coverage-summary" hidden></p>
+        </div>
+        <div id="catalog" class="catalog"></div>
+        <div class="selection-dock" id="selection-dock"></div>
+      </div>
+    </section>
+
+    <div class="live-layout">
+      <section id="live-demo" class="live" aria-labelledby="live-title">
+        <div class="live-copy">
+          <h2 id="live-title">Живое демо</h2>
+          <p>Предложите удобное время и отметьте, что хотите увидеть. Мы свяжемся с вами, чтобы подтвердить встречу.</p>
+        </div>
+        <form id="request-form" data-api="@@demo_request_api@@" class="ym-hide-content ym-disable-submit ym-disable-clickmap" method="post" novalidate>
+          <div class="request-row">
+            <fieldset>
+              <legend>Контактные данные</legend>
+              <div class="contact-fields">
+                <label>Имя<input class="ym-disable-keys" name="name" autocomplete="given-name" maxlength="100" required></label>
+                <label>Фамилия<input class="ym-disable-keys" name="surname" autocomplete="family-name" maxlength="100" required></label>
+                <label class="wide">Организация<input class="ym-disable-keys" name="organization" autocomplete="organization" maxlength="150" required></label>
+                <p class="wide contact-hint" id="contact-hint" aria-live="polite">Оставьте хотя бы один способ связи.</p>
+                <label>Телефон<input class="ym-disable-keys" name="phone" type="tel" autocomplete="tel" maxlength="80" aria-describedby="contact-hint"></label>
+                <label>Почта<input class="ym-disable-keys" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="contact-hint"></label>
+                <label>Telegram<input class="ym-disable-keys" name="telegram" maxlength="180" aria-describedby="contact-hint"></label>
+                <label>MAX<input class="ym-disable-keys" name="max_contact" maxlength="180" aria-describedby="contact-hint"></label>
+              </div>
+            </fieldset>
+            <fieldset class="times">
+              <legend>Удобное время</legend>
+              <p class="time-hint">По будням с 12:00 до 18:00 МСК</p>
+              <div id="windows"></div>
+              <button class="text-button" id="add-window" type="button">+ Добавить вариант</button>
+            </fieldset>
+          </div>
+          <div class="request-row">
+            <fieldset>
+              <legend>Что интересно посмотреть <span class="optional">необязательно</span></legend>
+              <div class="interest-options">
+                <label><input type="checkbox" name="topics" value="Установка и безопасность">Установка и безопасность</label>
+                <label><input type="checkbox" name="topics" value="IaaS и эксплуатация">IaaS и эксплуатация</label>
+                <label><input type="checkbox" name="topics" value="Сеть и NFV">Сеть и NFV</label>
+                <label><input type="checkbox" name="topics" value="Виртуальные рабочие столы">Виртуальные рабочие столы</label>
+                <label><input type="checkbox" name="topics" value="PaaS">PaaS</label>
+                <label><input type="checkbox" name="topics" value="MLOps/MLSecOps (MLM)">MLOps/MLSecOps (MLM)</label>
+                <label><input type="checkbox" name="topics" value="Разметка данных для машинного обучения (Colba)">Разметка данных для машинного обучения (Colba)</label>
+              </div>
+            </fieldset>
+            <div class="request-note">
+              <label><span>Комментарий <span class="optional">необязательно</span></span><textarea class="ym-disable-keys" name="message" rows="3" maxlength="2500" placeholder="О вашей компании, задачах и планах использования облака"></textarea></label>
+            </div>
+          </div>
+          <div class="trap" aria-hidden="true"><label>Сайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="request-actions">
+            <altcha-widget id="request-captcha" name="altcha" language="ru" auto="off"></altcha-widget>
+            <button class="button primary" id="submit-request" type="submit" disabled>Отправить заявку</button>
+            <p id="request-status" class="request-status" role="status">Для отправки заявки требуется JavaScript.</p>
+          </div>
+        </form>
+      </section>
+    </div>
+  <button type="button" id="coverage-toggle" class="coverage-toggle" aria-label="Показать или скрыть позиции без видео" aria-controls="catalog" aria-pressed="false"></button>
+
+  <template id="window-template">
+    <div class="time-window" role="group">
+      <div class="date-picker">
+        <span class="field-label time-label">Дата</span>
+        <button class="calendar-trigger" type="button" aria-haspopup="dialog" aria-controls="request-calendar" aria-label="Выбрать дату">Выбрать дату</button>
+        <input name="date" type="hidden">
+      </div>
+      <label><span class="time-label">Начало</span><select name="from" required><option value="" disabled selected>Выбрать</option></select></label>
+      <label><span class="time-label">Длительность</span><select name="duration" required>
+        <option value="30">30 минут</option>
+        <option value="60">1 час</option>
+        <option value="90" selected>1,5 часа</option>
+      </select></label>
+      <button type="button" class="text-button remove-window" aria-label="Убрать это время" title="Убрать это время">×</button>
+      <output class="window-end" hidden></output>
+    </div>
+  </template>
+  <dialog id="request-calendar" class="request-calendar" aria-labelledby="calendar-month">
+    <div class="calendar-heading">
+      <button type="button" id="calendar-prev" aria-label="Предыдущий месяц">‹</button>
+      <h3 id="calendar-month" aria-live="polite"></h3>
+      <button type="button" id="calendar-next" aria-label="Следующий месяц">›</button>
+    </div>
+    <div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+    <div id="calendar-days" class="calendar-days"></div>
+    <form method="dialog"><button class="text-button">Отмена</button></form>
+  </dialog>
+</div>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moncloud.ru/sitemap.xml

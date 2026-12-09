@@ -1,0 +1,61 @@
+{
+  "all_news": "All news",
+  "read_press": "Read on CNews",
+  "documentation": "Documentation (Russian)",
+  "featured_slug": "news/ispras-servers",
+  "breadcrumb_label": "Breadcrumbs",
+  "breadcrumbs": {
+    "": "Home",
+    "cloud": "mon.cloud",
+    "cases": "Case studies",
+    "news": "News",
+    "knowledge": "Knowledge base"
+  },
+  "switch_language": "Русский",
+  "switch_section": "Открыть раздел на русском",
+  "external_note": "Opens in a new tab",
+  "all_contacts": "Contact options",
+  "view_demo": "mon.cloud demo",
+  "open_image": "Open full-size image",
+  "close_image": "Close image",
+  "calculator": {
+    "period_cost": "Estimated cost:",
+    "resource_error": "Check the VM count, resource sizes and service quantities.",
+    "replace_example": "Replace the current VM groups with the three-VM example?",
+    "copied": "Configuration copied.",
+    "copy_manually": "The request is selected. Copy it into your email app.",
+    "request": "Please prepare a quote for this mon.compute configuration.",
+    "subject": "mon.compute quote request",
+    "period": "Period:",
+    "vm_unit": "VM",
+    "vm_units": "VMs",
+    "ram_unit": "GiB RAM",
+    "disk_unit": "GiB of storage",
+    "currency": "RUB",
+    "service_count": "Service lines:",
+    "empty_estimate": "Add a VM or service to get an estimate.",
+    "services_heading": "Additional services",
+    "service_quantity": "Quantity",
+    "usage_quantity": "Usage for period",
+    "quantity_error": "The combined quantity exceeds the allowed limit.",
+    "basis": {
+      "hour": "·hour",
+      "month": "·month",
+      "usage": ""
+    },
+    "units": {
+      "vcpu": "vCPU",
+      "gib": "GiB",
+      "ip": "IP address",
+      "gateway": "gateway",
+      "subnet": "subnet",
+      "cluster": "cluster",
+      "balancer": "load balancer",
+      "endpoint": "endpoint",
+      "gpu": "GPU",
+      "million_tokens": "1 million tokens",
+      "thousand_requests": "1,000 requests",
+      "ten_thousand_requests": "10,000 requests"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "organization": "TPO Reserve",
+    "context": "Virtual desktop trials (translated from Russian)",
+    "logo": "reserve.png",
+    "text": "Connecting to the virtual machine is quick, and working in it feels much like using a local PC.",
+    "quote": true,
+    "url": "@/cases/vdi/",
+    "link_label": "How the VDI trials worked"
+  },
+  {
+    "organization": "MonArk-IT",
+    "context": "Private cloud in production",
+    "logo": "monarch.png",
+    "text": "After training, the customer's administrators run the platform independently. Monitoring and resource accounting help the team track cloud usage and plan capacity.",
+    "url": "@/cases/monarch-it/",
+    "link_label": "Read the case study"
+  },
+  {
+    "organization": "Sechenov University",
+    "context": "Research infrastructure",
+    "logo": "sechenov.png",
+    "text": "“The infrastructure meets the university's needs.” (Translated from Russian.)",
+    "quote": true,
+    "url": "@/cases/#sechenov-review",
+    "link_label": "Read the university’s review"
+  },
+  {
+    "organization": "Netwell",
+    "context": "Partner trial",
+    "logo": "netwell.svg",
+    "text": "“We consider combining cloud infrastructure and VDI in one solution to be one of Moncloud's strengths.” (Translated from Russian.)",
+    "quote": true,
+    "url": "@/cases/#netwell-review",
+    "link_label": "Read Netwell’s review"
+  },
+  {
+    "organization": "Republican Center for Infocommunication Technologies, Republic of Sakha (Yakutia)",
+    "context": "Public sector · January–May 2025",
+    "text": "“The software product meets the functional and technical requirements set by RCIT.” (Translated from Russian.)",
+    "quote": true,
+    "url": "@/cases/#yakutia-review",
+    "link_label": "What the center tested"
+  }
+]
