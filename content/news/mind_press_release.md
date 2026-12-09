@@ -1,6 +1,6 @@
 ---
 title: Миграция виртуальных машин с Mind Migrate
-summary: «Системные решения» и MIND Software проверили перенос виртуальных машин в mon.cloud с помощью асинхронного копирования изменений.
+summary: «СИСТЕМНЫЕ РЕШЕНИЯ» и MIND Software проверили перенос виртуальных машин в mon.cloud с помощью асинхронного копирования изменений.
 date: 2026-03-06
 category: Совместимость
 press_url: https://www.cnews.ru/news/line/2026-03-06_oblachnaya_platforma_moncloud

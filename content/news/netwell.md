@@ -1,6 +1,6 @@
 ---
 title: Netwell включил mon.cloud в портфель облачных решений
-summary: Netwell и «Системные решения» заключили дистрибьюторское соглашение по облачной платформе mon.cloud.
+summary: Netwell и «СИСТЕМНЫЕ РЕШЕНИЯ» заключили дистрибьюторское соглашение по облачной платформе mon.cloud.
 date: 2026-06-15
 category: Партнёрство
 press_url: https://www.cnews.ru/news/line/2026-06-15_distribyutor_netwell_podpisal
