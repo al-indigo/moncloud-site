@@ -1,6 +1,20 @@
 {
   "site_name": "mon.core",
   "alternate_name": "moncloud",
+  "homepage_share": {
+    "ru": {
+      "title": "mon.core — частные облака и ИТ-инфраструктура",
+      "description": "Разверните частное облако на mon.cloud, арендуйте виртуальные серверы или разместите оборудование в Москве. На сайте — демо платформы.",
+      "image": "assets/share-home-ru-v2.jpg",
+      "alt": "mon.core. Облака и инфраструктура. Частное облако mon.cloud."
+    },
+    "en": {
+      "title": "mon.core — private cloud and IT infrastructure",
+      "description": "Build a private cloud with mon.cloud, rent virtual servers or colocate your hardware in Moscow. Explore the platform demo.",
+      "image": "assets/share-home-en-v2.jpg",
+      "alt": "mon.core. Cloud and infrastructure. The mon.cloud private cloud platform."
+    }
+  },
   "share_image": {
     "path": "assets/share-preview.jpg",
     "width": 1200,

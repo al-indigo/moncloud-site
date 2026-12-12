@@ -274,7 +274,6 @@ def build(out, base_url, demo_request_api=None, hosted=False):
     services = read_json(CONTENT / 'services.json')
     seo = read_json(CONTENT / 'seo.json')
     share = seo['share_image']
-    share_url = base_url + '/' + share['path']
     if demo_request_api is not None:
         services['demo_request_api'] = demo_request_api
     demo_catalog = read_json(CONTENT / 'demo-catalog.json')
@@ -393,11 +392,16 @@ def build(out, base_url, demo_request_api=None, hosted=False):
             alternates = '\n'.join(f'<link rel="alternate" hreflang="{lang}" href="{escape(href, quote=True)}">'
                                    for lang, href in alternate_urls.items())
 
+        social = seo['homepage_share'][language] if not slug else {}
+        share_url = base_url + '/' + social.get('image', share['path'])
         mapping = {'title': escape(title), 'description': escape(description, quote=True),
                    'url': escape(url(slug, language), quote=True), 'schema': json_script(schema), 'nav': header,
                    'site_name': escape(seo['site_name'], quote=True), 'og_type': 'article' if article else 'website',
+                   'share_title': escape(social.get('title', title), quote=True),
+                   'share_description': escape(social.get('description', description), quote=True),
                    'share_url': escape(share_url, quote=True), 'share_width': str(share['width']),
-                   'share_height': str(share['height']), 'share_alt': escape(share['alt'][language], quote=True),
+                   'share_height': str(share['height']),
+                   'share_alt': escape(social.get('alt', share['alt'][language]), quote=True),
                    'footer': shared['_footer'].replace('@@page_updated@@', updated),
                    'breadcrumbs': crumbs, 'body': body, 'language': language,
                    'alternates': alternates, 'og_locale': 'ru_RU' if language == 'ru' else 'en_US',
