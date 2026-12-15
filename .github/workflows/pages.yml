@@ -3,19 +3,22 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,16 +26,28 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
         id: pages
       - name: Build static site
         env:
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url || 'https://moncloud.ru' }}
         run: python3 -B build.py --hosted --base-url "$PAGES_BASE_URL" --output "$RUNNER_TEMP/site"
+      - name: Validate hosted site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url || 'https://moncloud.ru' }}
+        run: |
+          python3 -B -m unittest discover -s tools
+          python3 -B tools/check_site.py "$RUNNER_TEMP/site" --base-url "$PAGES_BASE_URL"
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: ${{ runner.temp }}/site
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     needs: build
     environment:
