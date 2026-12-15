@@ -338,6 +338,24 @@
   --altcha-border-radius: var(--radius);
 }
 #request-captcha label { font-size: 1rem; }
+.request-notice {
+  width: min(27rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 .75rem 2.5rem rgb(0 0 0 / 24%);
+}
+.request-notice::backdrop { background: rgb(0 0 0 / 38%); }
+.request-notice[data-state="success"] { border-top-color: #18543c; }
+.request-notice[data-state="error"] { border-top-color: #a53131; }
+.request-notice-content { padding: clamp(1rem, 4vw, 1.5rem); overflow-wrap: anywhere; }
+.request-notice h3 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.request-notice p { margin: 0 0 1rem; }
+
 .request-status { grid-column: 1 / -1; text-align: center; color: #18543c; font-size: .875rem; }
 .request-status:empty { display: none; }
 .request-status.error, .contact-hint.error { color: #a53131; }
