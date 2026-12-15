@@ -1,0 +1,40 @@
+# URL из карты прежнего сайта (ветка gh-pages репозитория al-indigo/moncloud):
+# https://github.com/al-indigo/moncloud/blob/gh-pages/sitemap.xml
+# Каждый путь должен вести на страницу или рабочий статический редирект.
+/
+/articles/
+/contacts/
+/education/
+/news/
+/news/accentos_collab/
+/news/asperitas_fstec/
+/news/axoft/
+/news/birth/
+/news/bootsman_press_release/
+/news/cert_start/
+/news/ispras_collab/
+/news/kazan_digital_week_2025/
+/news/mind_press_release/
+/news/moncloud_Mind_Migrate/
+/news/moncloud_YadroSrv/
+/news/moncloud_Yadro_TATLIN_UNIFIED/
+/news/netwell/
+/news/nexthop_2024/
+/news/reestr/
+/news/release_1.0/
+/news/release_1.1/
+/news/release_1.2/
+/news/release_1.3/
+/news/release_1.4/
+/news/release_1.5/
+/news/release_1.6/
+/news/release_1.7/
+/news/release_1.8/
+/news/release_1.9/
+/news/triniti_press_release/
+/patents/
+/products/
+/projects/6_project/
+/projects/moncloud/
+/projects/wormhole/
+/repositories/
