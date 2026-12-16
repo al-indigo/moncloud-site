@@ -28,7 +28,7 @@ If you contact us by email or phone, the controller uses your name, email addres
 When you request a live demo, the team receives your first and last names, organization, contact details and proposed meeting times. Any topics or comments you provide help the team prepare the demo.
 
 <!-- paragraph-5 -->
-If an individual contacts us to enter into a contract on their own initiative, the legal basis is Article 6(1)(5) of Russian Federal Law No. 152-FZ. For communication with representatives of organizations, the controller relies on its legitimate interest in business correspondence, taking their rights and freedoms into account under Article 6(1)(7). The controller obtains separate consent when required. Advertising mailings require the recipient's prior consent.
+If an individual contacts us to enter into a contract on their own initiative, the legal basis is Article 6(1)(5) of Russian Federal Law No. 152-FZ. For communication with representatives of organizations, the controller relies on its legitimate interest in business correspondence, taking their rights and freedoms into account under Article 6(1)(7). The controller obtains separate consent when required. We send marketing emails only if the recipient has given separate consent in advance.
 
 <!-- section-3 -->
 VM configurator and site visits

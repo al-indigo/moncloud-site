@@ -9,9 +9,9 @@
     "link_label": "How the VDI trials worked"
   },
   {
-    "organization": "MonArk-IT",
+    "organization": "MonArch Group IT team",
     "context": "Private cloud in production",
-    "logo": "monarch.png",
+    "logo": "monarch-en.svg",
     "text": "After training, the customer's administrators run the platform independently. Monitoring and resource accounting help the team track cloud usage and plan capacity.",
     "url": "@/cases/monarch-it/",
     "link_label": "Read the case study"
@@ -19,7 +19,7 @@
   {
     "organization": "Sechenov University",
     "context": "Research infrastructure",
-    "logo": "sechenov.png",
+    "logo": "sechenov-en.png",
     "text": "“The infrastructure meets the university's needs.” (Translated from Russian.)",
     "quote": true,
     "url": "@/cases/#sechenov-review",

@@ -15,6 +15,9 @@
 
   function initRequestForm() {
     const requestForm = get("request-form");
+    const copy = JSON.parse(requestForm.dataset.messages);
+    const russian = document.documentElement.lang === "ru";
+    const withValue = (template, value) => template.replace("{value}", value);
     const captcha = get("request-captcha");
     const windows = get("windows");
     const addWindow = get("add-window");
@@ -55,16 +58,16 @@
     }
 
     const contactMessages = {
-      name: "Укажите имя.",
-      surname: "Укажите фамилию.",
-      organization: "Укажите организацию.",
+      name: copy.name,
+      surname: copy.surname,
+      organization: copy.organization,
     };
     const contacts = Array.from(requestForm.querySelectorAll(".contact-fields input"));
     const contactChannels = contacts.filter(field => !field.required);
     const contactHint = get("contact-hint");
 
     function showContactChannelError(invalid) {
-      const message = invalid ? "Укажите телефон, почту, Telegram или MAX." : "Оставьте хотя бы один способ связи.";
+      const message = invalid ? copy.missingContact : copy.contactHint;
       contactHint.classList.toggle("error", invalid);
       if (contactHint.textContent !== message) contactHint.textContent = message;
     }
@@ -82,11 +85,11 @@
       if (!value) {
         message = contactMessages[field.name] || "";
       } else if (field.validity.typeMismatch) {
-        message = "Проверьте адрес почты. Пример: name@company.ru.";
+        message = copy.invalidEmail;
       } else if (field.name === "phone") {
         const digits = value.replace(/\D/g, "");
         if (!/^\+?[\d\s().‑–—-]+$/.test(value) || digits.length < 5 || digits.length > 15) {
-          message = "Укажите полный номер телефона.";
+          message = copy.invalidPhone;
         }
       }
       fieldError(field, message, force);
@@ -108,8 +111,11 @@
     const calendarMonth = get("calendar-month");
     const calendarDays = get("calendar-days");
     const calendarPrev = get("calendar-prev");
-    const monthFormat = new Intl.DateTimeFormat("ru-RU", { month: "long", year: "numeric", timeZone: "UTC" });
-    const dayFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "full", timeZone: "UTC" });
+    const locale = russian ? "ru-RU" : "en-GB";
+    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
+    const dayFormat = new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" });
+    const selectedDateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+    const chooseDate = get("window-template").content.querySelector(".calendar-trigger").textContent;
     let calendarRow;
     let shownMonth;
 
@@ -184,22 +190,23 @@
       const from = row.querySelector('[name="from"]');
       const duration = row.querySelector('[name="duration"]');
       const [today, time] = moscowNow();
-      const dateText = isoDate ? isoDate.split("-").reverse().join(".") : "Выбрать дату";
+      const dateText = !isoDate ? chooseDate : russian ? isoDate.split("-").reverse().join(".") :
+        selectedDateFormat.format(new Date(`${isoDate}T00:00:00Z`));
       trigger.textContent = dateText;
-      trigger.setAttribute("aria-label", isoDate ? `Изменить дату: ${dateText}` : dateText);
+      trigger.setAttribute("aria-label", isoDate ? withValue(copy.changeDate, dateText) : dateText);
 
-      const dateError = !isoDate ? "Выберите дату." :
-        isoDate < today ? "Выберите будущую дату." :
-        isWeekend(new Date(`${isoDate}T00:00:00Z`)) ? "Выберите будний день." : "";
+      const dateError = !isoDate ? copy.dateRequired :
+        isoDate < today ? copy.datePast :
+        isWeekend(new Date(`${isoDate}T00:00:00Z`)) ? copy.weekdayRequired : "";
       const start = from.value;
       for (const option of from.options) {
         option.disabled = !option.value || (isoDate === today && option.value <= time);
       }
       const noTimes = isoDate === today && time >= startTimes.at(-1);
-      const startError = noTimes ? "На сегодня свободного времени нет. Выберите другую дату." :
-        !start ? "Выберите время начала." :
-        from.selectedOptions[0]?.disabled ? "Это время уже прошло. Выберите другое." : "";
-      const durationError = duration.value ? "" : "Выберите длительность.";
+      const startError = noTimes ? copy.noTimes :
+        !start ? copy.startRequired :
+        from.selectedOptions[0]?.disabled ? copy.startPast : "";
+      const durationError = duration.value ? "" : copy.durationRequired;
       fieldError(trigger, dateError, force);
       fieldError(from, startError, force || noTimes);
       fieldError(duration, durationError, force);
@@ -208,7 +215,7 @@
       const end = start && !startError && duration.value ? clockLabel(hour * 60 + minute + Number(duration.value)) : "";
       const endDisplay = row.querySelector(".window-end");
       endDisplay.hidden = !end;
-      endDisplay.textContent = end ? `Окончание в ${end}` : "";
+      endDisplay.textContent = end ? withValue(copy.endTime, end) : "";
       return {
         value: { date: isoDate, from: start, to: end },
         invalid: dateError ? trigger : startError ? from : durationError ? duration : null,
@@ -265,9 +272,9 @@
     const noticeTitle = get("request-notice-title");
     const noticeMessage = get("request-notice-message");
     const noticeTitles = {
-      pending: "Отправка заявки",
-      success: "Заявка отправлена",
-      error: "Заявка не отправлена"
+      pending: copy.pendingTitle,
+      success: copy.successTitle,
+      error: copy.errorTitle
     };
     let noticeTimeout;
     let pointerStartedOutside = false;
@@ -301,12 +308,12 @@
         noticeTimeout = window.setTimeout(closeNotice, 5000);
       }
       // Keep the result available near the form after the dialog is dismissed.
-      requestStatus(state === "success" ? `Заявка получена. ${message}` : message, state === "error");
+      requestStatus(state === "success" ? withValue(copy.successInline, message) : message, state === "error");
     }
 
     const submit = get("submit-request");
-    const captchaError = "Не удалось пройти проверку. Если ошибка повторяется, свяжитесь с нами по почте.";
-    const captchaUnavailable = "Для отправки заявки откройте опубликованный сайт по HTTPS или используйте локальный сервер с API.";
+    const captchaError = copy.captchaFailed;
+    const captchaUnavailable = copy.captchaUnavailable;
     const canSubmit = location.protocol !== "file:" && window.isSecureContext;
     if (canSubmit) {
       const api = new URL(requestForm.dataset.api, location.href);
@@ -338,7 +345,7 @@
       const formData = new FormData(requestForm);
       const contact = Object.fromEntries(formData);
       if (!contact.altcha) {
-        showRequestNotice("error", "Подтвердите проверку от спама перед отправкой.");
+        showRequestNotice("error", copy.captchaRequired);
         return;
       }
       const payload = {
@@ -359,7 +366,7 @@
         previousRequest = { content, id: crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), value => value.toString(16).padStart(2, "0")).join("") };
       }
 
-      showRequestNotice("pending", "Отправляем заявку…");
+      showRequestNotice("pending", copy.sending);
       submit.disabled = true;
       try {
         const response = await fetch(requestForm.action, {
@@ -370,8 +377,9 @@
         const result = await response.json();
         if (!response.ok || !result.ok) {
           if (result.code === "captcha") captcha.reset();
-          showRequestNotice("error", typeof result.error === "string" && /[а-яё]/i.test(result.error) ? result.error :
-            "Не удалось отправить заявку. Попробуйте ещё раз.");
+          const error = russian && typeof result.error === "string" && /[а-яё]/i.test(result.error) ? result.error :
+            result.code === "captcha" ? copy.captchaRetry : copy.sendFailed;
+          showRequestNotice("error", error);
           return;
         }
         requestForm.reset();
@@ -384,9 +392,9 @@
         windows.replaceChildren();
         appendWindow();
         previousRequest = null;
-        showRequestNotice("success", "Команда moncloud свяжется с вами.");
+        showRequestNotice("success", copy.callback);
       } catch {
-        showRequestNotice("error", "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.");
+        showRequestNotice("error", copy.networkFailed);
       } finally {
         submit.disabled = false;
       }

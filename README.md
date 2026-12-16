@@ -14,6 +14,7 @@
 | Заготовки писем с сайта | `content/email-drafts.json` |
 | Адреса демо и документации | `content/services.json` |
 | Темы, сценарии и главы видеодемо | `content/demo-catalog.json` |
+| Подписи и сообщения формы запроса демо | `content/demo-form.json`, `content/en/demo-form.json` |
 | Истории заказчиков на главной | `content/stories.json` |
 | Новости | `content/news/` |
 | База знаний и её разделы | `content/pages/knowledge.md`, `education.md`, `articles.md`, `repositories.md` |

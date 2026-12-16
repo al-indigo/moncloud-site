@@ -1,26 +1,26 @@
 <!-- page-title -->
-How MonArk-IT deployed the mon.cloud private cloud
+How the MonArch Group’s IT team deployed the mon.cloud private cloud
 
 <!-- description -->
-How MonArk-IT migrated workloads for three divisions and completed two planned upgrades.
+How the MonArch Group’s IT team migrated workloads for three divisions and completed two planned upgrades.
 
 <!-- paragraph-1 -->
-MonArk-IT · Production deployment
+MonArch Group IT team · Production deployment
 
 <!-- heading-1 -->
-A private cloud for three MonArk divisions
+A private cloud for three divisions of the MonArch Group
 
 <!-- section-1 -->
 Migration in stages
 
 <!-- paragraph-2 -->
-The group installed the platform on its own infrastructure in September 2025. It moved workloads from its previous virtualization platform during agreed maintenance windows. Production use began in November 2025.
+The group installed the platform on its own infrastructure in September 2025. It moved workloads from its previous virtualization platform from a non-Russian vendor during agreed maintenance windows. Production use began in November 2025.
 
 <!-- section-2 -->
 Running production workloads
 
 <!-- paragraph-3 -->
-By 31 August 2026, more than 30 VMs supported information systems across three divisions. According to MonArk-IT, the migration caused no unplanned application downtime.
+By 31 August 2026, more than 30 VMs supported information systems across three divisions. According to the MonArch Group’s IT team, the migration caused no unplanned application downtime.
 
 <!-- section-3 -->
 Updates and recovery
@@ -35,4 +35,4 @@ Day-to-day operations
 After training, the customer's administrators run the platform independently. Monitoring and resource accounting help the team track cloud usage and plan capacity.
 
 <!-- paragraph-6 -->
-Source: MonArk-IT letter dated 31 August 2026. Figures reflect the deployment as of that date.
+Source: letter from the MonArch Group’s IT company, «МонАрх-АйТи», dated 31 August 2026. Figures reflect the deployment as of that date.
