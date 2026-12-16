@@ -200,7 +200,58 @@ def page_fragment(path, template, company, dynamic):
     return fields.get('page-title', ''), fields.get('seo-description', fields.get('description', '')), body
 
 
-def load_content(language, base_company, services, demo_markup, base_url):
+def localize_demo_catalog(source, translation, path='catalog'):
+    """Overlay localized strings while retaining source IDs, files and timings."""
+    text_keys = {'title', 'description', 'label', 'videoScope'}
+
+    def entry_key(item):
+        if 'id' in item:
+            return item['id']
+        if 'topics' in item:
+            return '+'.join(item['topics'])  # Recipes are identified by their selected topics.
+        if 'video' in item:
+            return ':'.join(str(item.get(key, '')) for key in ('video', 'start', 'end'))
+        return str(item['start'])  # Chapter marker within one video.
+
+    def check_keys(localized, expected, location):
+        if not isinstance(localized, dict) or localized.keys() != expected:
+            actual = set(localized) if isinstance(localized, dict) else set()
+            raise ValueError(f'Translation mismatch at {location}: '
+                             f'missing {sorted(expected - actual)}, unexpected {sorted(actual - expected)}')
+
+    def overlay(original, localized, location):
+        if isinstance(original, list):
+            keys = [entry_key(item) if localized_children(item) else None for item in original]
+            expected = {key for key in keys if key is not None}
+            if len(expected) != sum(key is not None for key in keys):
+                raise ValueError(f'Duplicate catalog entry key at {location}')
+            check_keys(localized, expected, location)
+            return [overlay(item, localized[key], f'{location}.{key}') if key is not None else item
+                    for item, key in zip(original, keys)]
+        expected = {key for key, item in original.items()
+                    if key in text_keys or localized_children(item)}
+        check_keys(localized, expected, location)
+        result = original.copy()
+        for key, text in localized.items():
+            if key in text_keys:
+                if not isinstance(text, str) or (original[key] and not text.strip()):
+                    raise ValueError(f'Missing text at {location}.{key}')
+                result[key] = text
+            else:
+                result[key] = overlay(original[key], text, f'{location}.{key}')
+        return result
+
+    def localized_children(value):
+        if isinstance(value, dict):
+            return any(key in text_keys or localized_children(item) for key, item in value.items())
+        if isinstance(value, list):
+            return any(localized_children(item) for item in value)
+        return False
+
+    return overlay(source, translation, path)
+
+
+def load_content(language, base_company, services, demo_markup, demo_catalog, demo_ui, base_url):
     content = CONTENT if language == 'ru' else CONTENT / language
     labels = read_json(content / 'labels.json')
     company = base_company.copy()
@@ -216,6 +267,12 @@ def load_content(language, base_company, services, demo_markup, base_url):
                     ('all_contacts', 'open_image', 'view_demo')})
     dynamic.update({key: escape(value, quote=True) for key, value in services.items()})
     dynamic.update(demo_markup)
+    dynamic.update({'catalog_' + key: escape(value, quote=True) for key, value in demo_ui['labels'].items()})
+    dynamic['catalog_media_note_hidden'] = '' if demo_ui['labels']['media_note'] else ' hidden'
+    dynamic['demo_fallback'] = '<ul class="kb-list">' + ''.join(
+        '<li>' + link(video['title'], services['demo_media_url'] + quote(video['file'])) + '</li>'
+        for video in demo_catalog['videos'].values()
+    ) + '</ul>'
     demo_form = read_json(content / 'demo-form.json')
     dynamic.update({'request_' + key: escape(value, quote=True)
                     for key, value in demo_form['labels'].items()})
@@ -249,13 +306,17 @@ def load_content(language, base_company, services, demo_markup, base_url):
     shared = {}
     knowledge_templates = {name: TEMPLATES / 'knowledge' / (name + '.html') for name in knowledge_sections}
     demo_assets = ROOT / 'static/assets/demo-center'
+    catalog_sources = (CONTENT / 'demo-catalog.json',)
+    if language != 'ru':
+        catalog_sources += (content / 'demo-catalog.json',)
     extra_sources = {
         'home': (content / 'stories.json', content / 'news'),
         'news': (content / 'news-archive.json', content / 'news'),
         'knowledge': (*(content / 'pages' / (name + '.md') for name in knowledge_sections),
                       *knowledge_templates.values()),
         'compute': (CONTENT / 'compute-pricing.json', ROOT / 'static/calculator.js'),
-        'demo': (CONTENT / 'demo-catalog.json', CONTENT / 'services.json', content / 'demo-form.json', demo_assets),
+        'demo': (*catalog_sources, CONTENT / 'services.json', content / 'demo-form.json',
+                 content / 'demo-ui.json', demo_assets),
         'contacts': (CONTENT / 'company.json', content / 'company.json'),
     }
     extra_sources.update({name: (path,) for name, path in knowledge_templates.items()})
@@ -293,6 +354,11 @@ def build(out, base_url, demo_request_api=None, hosted=False):
     if demo_request_api is not None:
         services['demo_request_api'] = demo_request_api
     demo_catalog = read_json(CONTENT / 'demo-catalog.json')
+    catalogs = {language: demo_catalog if language == 'ru' else localize_demo_catalog(
+        demo_catalog, read_json(CONTENT / language / 'demo-catalog.json'), f'{language}/demo-catalog.json')
+        for language in LANGUAGES}
+    demo_ui = {language: read_json((CONTENT if language == 'ru' else CONTENT / language) / 'demo-ui.json')
+               for language in LANGUAGES}
     demo_static = ROOT / 'static/assets/demo-center'
     sprite_source = demo_static / 'assets/plyr/plyr.svg'
     sprite = sprite_source.read_text(encoding='utf-8').split('<svg', 1)[1]
@@ -300,27 +366,28 @@ def build(out, base_url, demo_request_api=None, hosted=False):
                 for video in demo_catalog['videos'].values() if video.get('captions')}
     demo_markup = {
         'demo_sprite': '<svg hidden aria-hidden="true"' + sprite,
-        'demo_fallback': '<ul class="kb-list">' + ''.join(
-            '<li>' + link(video['title'], services['demo_media_url'] + quote(video['file'])) + '</li>'
-            for video in demo_catalog['videos'].values()
-        ) + '</ul>',
     }
-    localized_content = {language: load_content(language, company, services, demo_markup, base_url) for language in LANGUAGES}
+    localized_content = {language: load_content(language, company, services, demo_markup,
+                                                 catalogs[language], demo_ui[language], base_url)
+                         for language in LANGUAGES}
     shell = (TEMPLATES / 'layout.html').read_text(encoding='utf-8')
     image_preview = '\n' + (TEMPLATES / 'image-preview.html').read_text(encoding='utf-8').rstrip('\n')
-    demo_assets = (
-        '\n<link rel="stylesheet" href="@/assets/demo-center/assets/plyr/plyr.css">\n'
-        '<link rel="stylesheet" href="@/assets/demo-center/demo.css">\n'
-        '<script type="application/json" id="demo-catalog-data">'
-        + json_payload(demo_catalog) + '</script>\n'
-        '<script type="application/json" id="demo-captions-data">'
-        + json_payload(captions) + '</script>\n'
-        '<script defer src="@/assets/demo-center/assets/plyr/plyr.min.js"></script>\n'
-        '<script defer src="@/assets/demo-center/player.js"></script>\n'
-        '<script defer src="@/assets/demo-center/app.js"></script>\n'
-        '<script defer src="@/assets/demo-center/assets/altcha/altcha.i18n.min.js"></script>\n'
-        '<script defer src="@/assets/demo-center/request.js"></script>'
-    )
+    def demo_assets(language):
+        return (
+            '\n<link rel="stylesheet" href="@/assets/demo-center/assets/plyr/plyr.css">\n'
+            '<link rel="stylesheet" href="@/assets/demo-center/demo.css">\n'
+            '<script type="application/json" id="demo-catalog-data">'
+            + json_payload(catalogs[language]) + '</script>\n'
+            '<script type="application/json" id="demo-ui-data">'
+            + json_payload({key: demo_ui[language][key] for key in ('messages', 'chapterForms', 'plyr')}) + '</script>\n'
+            '<script type="application/json" id="demo-captions-data">'
+            + json_payload(captions) + '</script>\n'
+            '<script defer src="@/assets/demo-center/assets/plyr/plyr.min.js"></script>\n'
+            '<script defer src="@/assets/demo-center/player.js"></script>\n'
+            '<script defer src="@/assets/demo-center/app.js"></script>\n'
+            '<script defer src="@/assets/demo-center/assets/altcha/altcha.i18n.min.js"></script>\n'
+            '<script defer src="@/assets/demo-center/request.js"></script>'
+        )
     origin_host = urlsplit(base_url).hostname
 
     def url(slug, language):
@@ -422,7 +489,7 @@ def build(out, base_url, demo_request_api=None, hosted=False):
                    'breadcrumbs': crumbs, 'body': body, 'language': language,
                    'alternates': alternates, 'og_locale': 'ru_RU' if language == 'ru' else 'en_US',
                    'external_note': escape(labels['external_note']),
-                   'page_assets': demo_assets if slug == 'demo' else '',
+                   'page_assets': demo_assets(language) if slug == 'demo' else '',
                    'image_preview': (image_preview.replace('@@close_image@@', escape(labels['close_image'], quote=True))
                                      if 'class="demo-image"' in body else ''),
                    'metrika_webvisor': 'false' if slug == 'demo' else 'true',

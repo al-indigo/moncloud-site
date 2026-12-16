@@ -1,0 +1,759 @@
+{
+  "videos": {
+    "bgp-failover": {
+      "title": "BGP failover between sites",
+      "chapters": {
+        "0": {
+          "title": "Two sites and a shared IP address"
+        },
+        "38": {
+          "title": "Configuring BGP peering"
+        },
+        "117": {
+          "title": "Advertising the address and checking connectivity"
+        },
+        "163": {
+          "title": "Switching routes after a failure"
+        }
+      }
+    },
+    "certificate-authority": {
+      "title": "Your own certificate authority (CAaaS)",
+      "chapters": {
+        "0": {
+          "title": "Importing the root CA"
+        },
+        "43": {
+          "title": "Issuing and revoking a TLS certificate"
+        },
+        "138": {
+          "title": "Intermediate CA and chain validation"
+        },
+        "219": {
+          "title": "ACME server and connectivity check"
+        }
+      }
+    },
+    "ceph-resilience": {
+      "title": "Ceph resilience",
+      "chapters": {
+        "0": {
+          "title": "Disconnecting a drive under load"
+        },
+        "46": {
+          "title": "Reconnecting the drive and recovering replicas"
+        }
+      }
+    },
+    "cloud-installation": {
+      "title": "Installing the cloud with DCTUI",
+      "chapters": {
+        "0": {
+          "title": "Deploying the undercloud"
+        },
+        "34.5": {
+          "title": "Nodes, interfaces and networks in DCTUI"
+        },
+        "202": {
+          "title": "Installing Ceph"
+        },
+        "327": {
+          "title": "OpenStack roles and services"
+        },
+        "466.5": {
+          "title": "Deploying with dctl and verifying the installation"
+        }
+      }
+    },
+    "dns-service": {
+      "title": "DNS as a Service",
+      "chapters": {
+        "0": {
+          "title": "DNS server and manually created records"
+        },
+        "79": {
+          "title": "Secondary zone and zone transfer"
+        },
+        "133": {
+          "title": "Network DNS domain and VM creation"
+        },
+        "247": {
+          "title": "Verifying automatically created A and PTR records"
+        }
+      }
+    },
+    "load-balancer-l3-l4": {
+      "title": "L3/L4 load balancer",
+      "chapters": {
+        "0": {
+          "title": "Preparing two VMs"
+        },
+        "28": {
+          "title": "Endpoint and L3/L4 rules"
+        },
+        "133": {
+          "title": "Verifying traffic distribution"
+        }
+      }
+    },
+    "load-balancer-l7": {
+      "title": "L7 load balancer",
+      "chapters": {
+        "0": {
+          "title": "Preparing HTTP backends"
+        },
+        "65": {
+          "title": "Creating an L7 proxy"
+        },
+        "107": {
+          "title": "TLS, traffic distribution and health checks"
+        },
+        "203": {
+          "title": "Checking responses from both backends"
+        }
+      }
+    },
+    "traffic-mirroring": {
+      "title": "Traffic mirroring",
+      "chapters": {
+        "0": {
+          "title": "Source traffic and packet capture"
+        },
+        "35": {
+          "title": "Creating a traffic mirror"
+        },
+        "89": {
+          "title": "Verifying the mirror and changing its direction"
+        }
+      }
+    },
+    "disaster-recovery": {
+      "title": "mon.cloud Disaster Recovery",
+      "chapters": {
+        "0": {
+          "title": "Configuring replication"
+        },
+        "78": {
+          "title": "Initiating failover"
+        },
+        "136": {
+          "title": "Logs and disk copying"
+        },
+        "257": {
+          "title": "Disk options for source VMs"
+        },
+        "397": {
+          "title": "Recovering and starting VMs"
+        }
+      }
+    },
+    "platform-overview": {
+      "title": "mon.cloud technical overview",
+      "chapters": {
+        "0": {
+          "title": "Architecture and components"
+        },
+        "123": {
+          "title": "Security and FSTEC certification status"
+        },
+        "163": {
+          "title": "VM load balancing and automatic evacuation"
+        },
+        "213": {
+          "title": "TOSCA orchestrator"
+        },
+        "245": {
+          "title": "Amano and network services"
+        }
+      }
+    },
+    "vdi-wormhole": {
+      "title": "Wormhole and Revit",
+      "chapters": {
+        "0": {
+          "title": "Connecting to a remote desktop"
+        },
+        "57": {
+          "title": "Revit, dual monitors and video settings"
+        },
+        "203": {
+          "title": "Measuring latency"
+        },
+        "331.72": {
+          "title": "Managing desktops and connecting to Debian"
+        }
+      }
+    },
+    "amano-qos": {
+      "title": "QoS in Amano",
+      "chapters": {
+        "0": {
+          "title": "Measuring throughput without a limit"
+        },
+        "25": {
+          "title": "Setting and testing an egress limit"
+        },
+        "104": {
+          "title": "Setting an ingress limit and measuring again"
+        }
+      }
+    },
+    "service-function-chaining": {
+      "title": "Service Function Chaining",
+      "chapters": {
+        "0": {
+          "title": "Preparing VMs and the network"
+        },
+        "120": {
+          "title": "Service chain and interfaces"
+        },
+        "259": {
+          "title": "Classifying traffic with rules"
+        },
+        "360": {
+          "title": "Verifying that traffic passes through the service VM"
+        }
+      }
+    },
+    "flow-telemetry": {
+      "title": "sFlow and IPFIX telemetry",
+      "chapters": {
+        "0": {
+          "title": "Collectors and metric sources"
+        },
+        "28": {
+          "title": "sFlow and IPFIX export rule"
+        },
+        "99": {
+          "title": "Checking interfaces in Grafana"
+        }
+      }
+    },
+    "billing-api": {
+      "title": "Billing API",
+      "chapters": {
+        "0": {
+          "title": "REST API methods and cost estimates"
+        },
+        "19.133": {
+          "title": "Cost breakdown in the customer interface"
+        }
+      }
+    },
+    "billing-ui": {
+      "title": "Billing interface",
+      "chapters": {
+        "0": {
+          "title": "Project and instance costs"
+        },
+        "34": {
+          "title": "Billing period and export"
+        },
+        "58": {
+          "title": "Transaction history and details"
+        }
+      }
+    },
+    "colba": {
+      "title": "Colba",
+      "chapters": {
+        "0": {
+          "title": "Creating a data labeling project"
+        },
+        "37": {
+          "title": "Generating labeling instructions"
+        },
+        "101": {
+          "title": "Importing a dataset and selecting a sample"
+        },
+        "137": {
+          "title": "Configuring and comparing agents"
+        },
+        "226": {
+          "title": "Labeling strategy and measuring agreement"
+        }
+      }
+    },
+    "vm-resource-monitoring": {
+      "title": "Monitoring virtual machine resources",
+      "chapters": {
+        "0": {
+          "title": "Virtual machine metrics"
+        },
+        "22": {
+          "title": "Generating load, writing to disk and freeing up space"
+        }
+      }
+    },
+    "vpn-service": {
+      "title": "VPN as a Service",
+      "chapters": {
+        "0": {
+          "title": "Deploying a VPN server"
+        },
+        "76": {
+          "title": "Users, groups and ACLs"
+        },
+        "202": {
+          "title": "Connecting a network and a VPN client"
+        },
+        "285": {
+          "title": "Revoking and restoring access"
+        },
+        "342": {
+          "title": "Accessing a VM without a public IP address"
+        }
+      }
+    },
+    "michman-kubernetes": {
+      "title": "Michman: Kubernetes",
+      "chapters": {
+        "0": {
+          "title": "Creating and starting a cluster"
+        },
+        "77": {
+          "title": "Connecting with kubectl"
+        },
+        "107": {
+          "title": "Scaling the cluster"
+        }
+      }
+    },
+    "michman-postgresql": {
+      "title": "Michman: PostgreSQL",
+      "chapters": {
+        "0": {
+          "title": "Creating a PostgreSQL instance"
+        },
+        "58": {
+          "title": "Service settings and connection"
+        },
+        "95": {
+          "title": "Working with the database in psql"
+        }
+      }
+    },
+    "mlm": {
+      "title": "MLM platform",
+      "chapters": {
+        "0": {
+          "title": "Compute queues"
+        },
+        "23": {
+          "title": "Experiments and job comparisons"
+        },
+        "111": {
+          "title": "Resources, logs and access to jobs"
+        },
+        "168": {
+          "title": "Model and dataset versioning"
+        },
+        "210": {
+          "title": "Users, groups and the SDK"
+        }
+      }
+    }
+  },
+  "sections": {
+    "overview": {
+      "title": "Platform overview",
+      "items": {
+        "overview": {
+          "title": "mon.cloud technical overview",
+          "description": "Explore the distribution’s architecture and core components, and see how IaaS, PaaS, VDI and network services differ.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        }
+      }
+    },
+    "deploy": {
+      "title": "Installation and security",
+      "items": {
+        "installer": {
+          "title": "Cloud installation and maintenance",
+          "description": "Deploy the cloud in DCTUI by configuring nodes, networks, Ceph and OpenStack roles.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "security": {
+          "title": "Security and FSTEC certification status",
+          "description": "An isolated build process, a hardened Linux kernel, safe GCC, sVirt/SELinux, a restricted software environment, trusted boot controls, auditing and certification status.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "introspection": {
+          "title": "Hardware introspection and NetBox",
+          "description": "Collect NIC and MAC address data and inventory disks and GPUs. Select the system disk, rerun introspection on active nodes and use the results to configure the deployment.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        }
+      }
+    },
+    "iaas": {
+      "title": "IaaS and operations",
+      "items": {
+        "portal-vm": {
+          "title": "Self-service portal and VM provisioning",
+          "description": "Choose a project, image, compute resources, disks, networks and security groups. Set SSH keys or passwords and launch a VM.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "ha": {
+          "title": "Load balancing, high availability and automatic evacuation",
+          "description": "Set placement policies and shift workloads. Respond to hypervisor failures, track events in a unified log, and schedule deferred and recurring jobs.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "billing-ui": {
+          "title": "Billing interface",
+          "description": "Track cloud resource usage in the web interface.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "billing-api": {
+          "title": "Billing API",
+          "description": "Retrieve cloud resource usage data through the API.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "storage": {
+          "title": "Ceph resilience",
+          "description": "Disconnect a drive under load, then reconnect it and watch Ceph recover replicas.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "storage-external": {
+          "title": "SANs and external storage arrays",
+          "description": "Connect external arrays and work with storage systems that lack an up-to-date OpenStack driver.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "vm-monitoring": {
+          "title": "Monitoring VM resources",
+          "description": "Track workload and disk usage inside VMs running on three nodes.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "disaster-recovery": {
+          "title": "mon.cloud Disaster Recovery",
+          "description": "Replicate virtual machines and recover them in another cloud.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        }
+      }
+    },
+    "vdi": {
+      "title": "Virtual desktops",
+      "items": {
+        "vdi-pro": {
+          "title": "Wormhole virtual desktops",
+          "description": "Run Revit across two monitors, measure latency, manage desktops and connect to Debian.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "vdi-office": {
+          "title": "VDI for office work",
+          "description": "Windows and Linux desktops, RDP, desktop pools, preconfigured images, per-user disks and desktop lifecycle management.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        }
+      }
+    },
+    "platform": {
+      "title": "PaaS, ML and secure development",
+      "items": {
+        "managed-paas": {
+          "title": "Managed PaaS services",
+          "description": "Provision Kubernetes, PostgreSQL and other managed services through a streamlined workflow powered by the TOSCA orchestrator.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "michman-kubernetes": {
+          "title": "Michman: Kubernetes",
+          "description": "Create a cluster, check its nodes with kubectl and scale it.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "michman-postgresql": {
+          "title": "Michman: PostgreSQL",
+          "description": "Deploy PostgreSQL from the web interface, then connect and work with the database in psql.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "mlm": {
+          "title": "MLM platform",
+          "description": "Manage compute and GPU queues, compare experiments, track model versions and share access to jobs.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "kolba": {
+          "title": "Colba",
+          "description": "Prepare datasets in a collaborative data labeling environment.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "rbpo": {
+          "title": "Secure software development environment",
+          "description": "Secure development processes and an integrated toolset for source code analysis, dependency scanning and dynamic analysis.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        }
+      }
+    },
+    "network": {
+      "title": "Networking and NFV",
+      "items": {
+        "amano-demo": {
+          "title": "QoS in Amano",
+          "description": "Set inbound and outbound traffic limits for a VM and verify throughput with iperf3.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "vpn": {
+          "title": "VPN as a Service",
+          "description": "Client and site-to-site VPN modes, multiple protocols, users and groups, ACLs and QoS, and LDAP, RADIUS, AD and Keystone integration.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "sfc": {
+          "title": "Service Function Chaining",
+          "description": "Create a service chain, configure classification rules and verify that traffic passes through the service VM.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "tram": {
+          "title": "Traffic mirroring",
+          "description": "Copy traffic from selected ports and forward packets to a local or remote collector.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "flow-telemetry": {
+          "title": "Flow telemetry",
+          "description": "Selectively aggregate IPFIX and sFlow data by port, network, subnet or project.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "dns": {
+          "title": "DNS as a Service",
+          "description": "Primary and secondary DNS zones, manually created records, and automatic A and PTR records for VMs.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "nfv-offload": {
+          "title": "Hardware offloading for network functions",
+          "description": "See how hardware offload shifts network processing away from compute nodes.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "load-balancers": {
+          "title": "L3/L4 load balancer",
+          "description": "Create an endpoint and distribute traffic at the network and transport layers.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "load-balancer-l7": {
+          "title": "L7 load balancer",
+          "description": "Configure an HTTP/HTTPS proxy, its backends and their health checks.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        },
+        "certificate-center": {
+          "title": "Certificate management",
+          "description": "Issue, store and rotate certificates, and use them with cloud services.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        },
+        "bgp-dr": {
+          "title": "BGP and moving services between sites",
+          "description": "Advertise a shared IP address and switch routes between two sites when one fails.",
+          "modes": {
+            "short": {
+              "label": "Quick look"
+            },
+            "long": {
+              "label": "In depth"
+            }
+          }
+        }
+      }
+    },
+    "discussion": {
+      "title": "Discussion",
+      "items": {
+        "questions": {
+          "title": "Q&A and technical discussion",
+          "description": "Discuss your use case with the mon.cloud team in a live demo.",
+          "modes": {
+            "include": {
+              "label": "Watch"
+            }
+          }
+        }
+      }
+    }
+  },
+  "recipes": {
+    "installer+vm-monitoring+billing-ui+billing-api": {
+      "title": "Deploy a private cloud",
+      "description": "Installation, VM monitoring and usage tracking"
+    },
+    "storage+bgp-dr+disaster-recovery": {
+      "title": "Recover from a failure",
+      "description": "From a failed drive to recovery at another site"
+    },
+    "vpn+vdi-pro": {
+      "title": "Connect a remote team",
+      "description": "VPN access, Revit on Windows, and Debian desktops"
+    },
+    "dns+certificate-center+load-balancers+load-balancer-l7+tram+flow-telemetry": {
+      "title": "Publish a web application",
+      "description": "DNS, TLS and load balancing"
+    },
+    "michman-kubernetes+michman-postgresql": {
+      "title": "PaaS",
+      "description": "Deploy Kubernetes and PostgreSQL in Michman"
+    },
+    "mlm+kolba": {
+      "title": "AI",
+      "description": "Experiments and models in MLM, and data labeling in Colba"
+    }
+  }
+}

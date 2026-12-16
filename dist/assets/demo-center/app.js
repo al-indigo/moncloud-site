@@ -9,11 +9,9 @@
     if (className) node.className = className;
     return node;
   };
-  const plural = (number, forms) => {
-    const last = number % 10;
-    const lastTwo = number % 100;
-    return forms[lastTwo >= 11 && lastTwo <= 14 ? 2 : last === 1 ? 0 : last >= 2 && last <= 4 ? 1 : 2];
-  };
+  const { messages: copy, chapterForms } = JSON.parse(get("demo-ui-data").textContent);
+  const plural = new Intl.PluralRules(document.documentElement.lang);
+  const format = (message, values) => message.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
   function resolveClip(entry) {
     const details = typeof entry === "string" ? { video: entry } : entry;
@@ -93,7 +91,9 @@
     const chapters = chaptersForSelection();
     const count = chapters.length;
     const duration = chapters.reduce((total, chapter) => total + chapter.duration, 0);
-    get("selection-count").textContent = count ? `${count} ${plural(count, ["глава", "главы", "глав"])} · ${formatTime(duration)}` : "Темы не выбраны";
+    get("selection-count").textContent = count
+      ? format(copy.selectionCount, { count, chapters: chapterForms[plural.select(count)], duration: formatTime(duration) })
+      : copy.noneSelected;
     get("reset").disabled = get("start").disabled = !count;
 
     for (const [id, modes] of buttons) {
@@ -101,8 +101,8 @@
         const chosen = selection.get(id)?.id === modeId;
         button.setAttribute("aria-pressed", String(chosen));
         if (!button.disabled) {
-          button.textContent = chosen ? "✓ В подборке" : "+ В подборку";
-          button.setAttribute("aria-label", `${chosen ? "Убрать из подборки" : "Добавить в подборку"}: ${button.dataset.optionName}`);
+          button.textContent = chosen ? copy.selected : copy.add;
+          button.setAttribute("aria-label", format(chosen ? copy.removeLabel : copy.addLabel, { topic: button.dataset.optionName }));
         }
       }
     }
@@ -133,7 +133,7 @@
   function renderCatalog() {
     const stats = coverage(Array.from(topics.values()));
     get("coverage-summary").textContent =
-      `Видео есть в ${stats.availableTopics} из ${topics.size} тем · доступно ${stats.availableModes} из ${stats.totalModes} вариантов просмотра.`;
+      format(copy.coverageSummary, { ...stats, topics: topics.size });
 
     for (const section of sections) {
       const block = make("section", null, "catalog-section");
@@ -141,17 +141,17 @@
       const heading = make("header", null, "group-head");
       const { availableModes, totalModes } = coverage(section.items);
       block.classList.toggle("unavailable", !availableModes);
-      heading.append(make("h3", section.title), make("span", `Доступно ${availableModes} из ${totalModes}`, "group-count"));
+      heading.append(make("h3", section.title), make("span", format(copy.coverageCount, { available: availableModes, total: totalModes }), "group-count"));
       block.append(heading);
 
       for (const topic of section.items) {
         const article = make("article", null, "topic");
-        const copy = make("div");
+        const details = make("div");
         const modes = make("div", null, "modes");
         const topicButtons = new Map();
         const available = topic.modes.filter(mode => mode.chapters.length).length;
-        copy.append(make("h4", topic.title), make("p", topic.description));
-        if (topic.videoScope) copy.append(make("p", topic.videoScope, "video-scope"));
+        details.append(make("h4", topic.title), make("p", topic.description));
+        if (topic.videoScope) details.append(make("p", topic.videoScope, "video-scope"));
         article.classList.toggle("unavailable", !available);
         for (const mode of topic.modes) {
           const option = make("div", null, "catalog-option");
@@ -163,17 +163,17 @@
           button.disabled = !mode.chapters.length;
           button.dataset.optionName = topic.modes.length > 1 ? `${topic.title} · ${mode.label}` : topic.title;
           if (available <= 1) level.dataset.coverageOnly = "";
-          if (button.disabled) button.textContent = "Нет видео";
+          if (button.disabled) button.textContent = copy.noVideo;
           actions.append(button);
           if (!button.disabled) {
             button.title = mode.chapters.map(chapter => chapter.sectionTitle || chapter.title).join(" · ");
             button.addEventListener("click", () => setMode(topic.id, mode));
             for (const chapter of mode.chapters) {
               const title = chapter.sectionTitle || chapter.title;
-              const label = mode.chapters.length === 1 ? "Смотреть отдельно" : `▶ ${title}`;
+              const label = mode.chapters.length === 1 ? copy.preview : `▶ ${title}`;
               const preview = make("button", label, "preview-video");
               preview.type = "button";
-              preview.setAttribute("aria-label", `Смотреть отдельно: ${title}`);
+              preview.setAttribute("aria-label", format(copy.previewLabel, { title }));
               preview.append(make("span", formatTime(mode.chapters.length === 1 ? seconds : chapter.end - chapter.start)));
               preview.addEventListener("click", () => startPlayer(buildPlaylist([chapter]), preview));
               actions.append(preview);
@@ -184,7 +184,7 @@
           modes.append(option);
           topicButtons.set(mode.id, button);
         }
-        article.append(copy, modes);
+        article.append(details, modes);
         block.append(article);
         buttons.set(topic.id, topicButtons);
       }
@@ -219,7 +219,7 @@
       container.append(button);
     }
 
-    const all = make("button", "Выбрать все темы", "text-button select-all");
+    const all = make("button", copy.selectAll, "text-button select-all");
     all.type = "button";
     all.addEventListener("click", () => {
       selection = new Map(allModes);

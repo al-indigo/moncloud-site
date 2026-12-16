@@ -2,6 +2,7 @@
   const assetBase = new URL(".", document.currentScript.src);
   const get = id => document.getElementById(id);
   const offlineCaptions = location.protocol === "file:" ? JSON.parse(get("demo-captions-data").textContent) : null;
+  const { messages: copy, plyr: playerLabels } = JSON.parse(get("demo-ui-data").textContent);
   const player = get("player");
   const video = get("video");
   const chapterList = get("chapter-list");
@@ -16,30 +17,7 @@
     speed: { selected: 1, options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] },
     captions: { active: true, language: "ru", update: true },
     storage: { enabled: true, key: "moncloud-plyr-v1" },
-    i18n: {
-      play: "Воспроизвести",
-      pause: "Пауза",
-      seek: "Перемотка",
-      seekLabel: "{currentTime} из {duration}",
-      played: "Воспроизведено",
-      buffered: "Загружено",
-      currentTime: "Текущее время",
-      duration: "Длительность",
-      volume: "Громкость",
-      mute: "Выключить звук",
-      unmute: "Включить звук",
-      enableCaptions: "Включить субтитры",
-      disableCaptions: "Выключить субтитры",
-      captions: "Субтитры",
-      enterFullscreen: "На весь экран",
-      exitFullscreen: "Выйти из полноэкранного режима",
-      settings: "Настройки",
-      menuBack: "Назад",
-      speed: "Скорость",
-      normal: "Обычная",
-      disabled: "Выкл.",
-      enabled: "Вкл.",
-    },
+    i18n: playerLabels,
   });
 
   let queue = [];
@@ -112,7 +90,7 @@
   function playVideo(chapter) {
     video.play().catch(error => {
       if (chapter === queue[index] && error.name === "NotAllowedError") {
-        feedback("Нажмите кнопку воспроизведения в плеере.");
+        feedback(copy.playManually);
       }
     });
   }
@@ -179,22 +157,22 @@
       trackElement = document.createElement("track");
       trackElement.kind = "subtitles";
       trackElement.srclang = "ru";
-      trackElement.label = "Русский";
+      trackElement.label = copy.captionsLanguage;
       if (offlineCaptions) {
         captionObjectUrl = URL.createObjectURL(new Blob([offlineCaptions[chapter.captions]], {type: "text/vtt"}));
       }
       trackElement.src = captionObjectUrl ?? new URL(`media/${chapter.captions}`, assetBase).href;
       trackElement.addEventListener("error", event => {
-        if (event.target === trackElement) feedback("Субтитры этой главы не загрузились.");
+        if (event.target === trackElement) feedback(copy.captionsFailed);
       });
       video.append(trackElement);
       // Load the new track without drawing it in the video; Plyr renders its active cues.
       if (plyr.supported.ui) trackElement.track.mode = "hidden";
     }
-    feedback(chapter.captions ? "" : "В этой главе нет субтитров.");
+    feedback(chapter.captions ? "" : copy.noCaptions);
     video.setAttribute("aria-label", chapter.title);
     get("player-title").textContent = chapter.title;
-    get("chapter-position").textContent = `Глава ${index + 1} из ${queue.length}`;
+    get("chapter-position").textContent = copy.chapterPosition.replace("{current}", index + 1).replace("{total}", queue.length);
 
     const row = chapterList.children[index];
     setChapterOpen(row, true);
@@ -214,7 +192,7 @@
       loadChapter(index + 1);
     } else {
       video.pause();
-      feedback("Подборка закончилась.");
+      feedback(copy.playlistEnded);
     }
   }
 
@@ -248,13 +226,13 @@
       finished = false;
       video.currentTime = range.start;
     }
-    if (get("player-feedback").textContent === "Нажмите кнопку воспроизведения в плеере.") {
-      feedback(queue[index]?.captions ? "" : "В этой главе нет субтитров.");
+    if (get("player-feedback").textContent === copy.playManually) {
+      feedback(queue[index]?.captions ? "" : copy.noCaptions);
     }
   });
   video.addEventListener("error", () => {
     ready = false;
-    if (!player.hidden) feedback("Видео не загрузилось. Выберите главу ещё раз или попробуйте другую.");
+    if (!player.hidden) feedback(copy.videoFailed);
   });
 
   get("close-player").addEventListener("click", () => {
