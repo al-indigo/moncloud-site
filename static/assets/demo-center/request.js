@@ -7,6 +7,12 @@
     return node;
   };
 
+  function hitsBackdrop(dialog, event) {
+    if (event.target !== dialog) return false;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+  }
+
   function initRequestForm() {
     const requestForm = get("request-form");
     const captcha = get("request-captcha");
@@ -156,18 +162,12 @@
       calendar.close();
     });
 
-    function hitsCalendarBackdrop(event) {
-      if (event.target !== calendar) return false;
-      const { left, right, top, bottom } = calendar.getBoundingClientRect();
-      return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
-    }
-
     let pressedBackdrop = false;
     calendar.addEventListener("pointerdown", event => {
-      pressedBackdrop = hitsCalendarBackdrop(event);
+      pressedBackdrop = hitsBackdrop(calendar, event);
     });
     calendar.addEventListener("click", event => {
-      if (pressedBackdrop && hitsCalendarBackdrop(event)) calendar.close();
+      if (pressedBackdrop && hitsBackdrop(calendar, event)) calendar.close();
       pressedBackdrop = false;
     });
     calendar.addEventListener("close", () => {
@@ -261,6 +261,49 @@
       status.classList.toggle("error", error);
     }
 
+    const notice = get("request-notice");
+    const noticeTitle = get("request-notice-title");
+    const noticeMessage = get("request-notice-message");
+    const noticeTitles = {
+      pending: "Отправка заявки",
+      success: "Заявка отправлена",
+      error: "Заявка не отправлена"
+    };
+    let noticeTimeout;
+    let pointerStartedOutside = false;
+
+    function closeNotice() {
+      window.clearTimeout(noticeTimeout);
+      pointerStartedOutside = false;
+      if (notice.open) notice.close();
+    }
+
+    get("close-request-notice").addEventListener("click", closeNotice);
+    notice.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeNotice();
+    });
+    notice.addEventListener("pointerdown", event => {
+      pointerStartedOutside = hitsBackdrop(notice, event);
+    });
+    notice.addEventListener("click", event => {
+      if (pointerStartedOutside && hitsBackdrop(notice, event)) closeNotice();
+      pointerStartedOutside = false;
+    });
+
+    function showRequestNotice(state, message) {
+      if (typeof notice.showModal === "function") {
+        notice.dataset.state = state;
+        noticeTitle.textContent = noticeTitles[state];
+        noticeMessage.textContent = message;
+        if (!notice.open) notice.showModal();
+        window.clearTimeout(noticeTimeout);
+        noticeTimeout = window.setTimeout(closeNotice, 5000);
+      }
+      // Keep the result available near the form after the dialog is dismissed.
+      requestStatus(state === "success" ? `Заявка получена. ${message}` : message, state === "error");
+    }
+
     const submit = get("submit-request");
     const captchaError = "Не удалось пройти проверку. Если ошибка повторяется, свяжитесь с нами по почте.";
     const captchaUnavailable = "Для отправки заявки откройте опубликованный сайт по HTTPS или используйте локальный сервер с API.";
@@ -295,7 +338,7 @@
       const formData = new FormData(requestForm);
       const contact = Object.fromEntries(formData);
       if (!contact.altcha) {
-        requestStatus("Подтвердите проверку от спама перед отправкой.", true);
+        showRequestNotice("error", "Подтвердите проверку от спама перед отправкой.");
         return;
       }
       const payload = {
@@ -316,8 +359,8 @@
         previousRequest = { content, id: crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), value => value.toString(16).padStart(2, "0")).join("") };
       }
 
+      showRequestNotice("pending", "Отправляем заявку…");
       submit.disabled = true;
-      requestStatus("Отправляем заявку…");
       try {
         const response = await fetch(requestForm.action, {
           method: "POST",
@@ -327,8 +370,8 @@
         const result = await response.json();
         if (!response.ok || !result.ok) {
           if (result.code === "captcha") captcha.reset();
-          requestStatus(typeof result.error === "string" && /[а-яё]/i.test(result.error) ? result.error :
-            "Не удалось отправить заявку. Попробуйте ещё раз.", true);
+          showRequestNotice("error", typeof result.error === "string" && /[а-яё]/i.test(result.error) ? result.error :
+            "Не удалось отправить заявку. Попробуйте ещё раз.");
           return;
         }
         requestForm.reset();
@@ -341,9 +384,9 @@
         windows.replaceChildren();
         appendWindow();
         previousRequest = null;
-        requestStatus("Заявка получена. Команда moncloud свяжется с вами.");
+        showRequestNotice("success", "Команда moncloud свяжется с вами.");
       } catch {
-        requestStatus("Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.", true);
+        showRequestNotice("error", "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.");
       } finally {
         submit.disabled = false;
       }
