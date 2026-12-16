@@ -26,7 +26,7 @@ What teams do with mon.cloud
 Virtual infrastructure
 
 <!-- paragraph-2 -->
-Administrators can see VM load, including memory and disk usage inside the guest. Separate ingress and egress limits help teams identify busy resources and apply limits in the right direction.
+Administrators can monitor VM resource usage, including memory and disk usage inside the guest OS. Network rules let teams set separate limits for incoming and outgoing traffic.
 
 <!-- subheading-2 -->
 Platform services
@@ -53,7 +53,7 @@ Revit building model on a Wormhole remote desktop
 Amano cloud networking
 
 <!-- paragraph-5 -->
-Network teams use the mon.cloud console to distribute requests across servers, chain network functions and mirror packets to an analysis port. For example, they can mirror only a VM's incoming traffic or check which server handled each request behind an HTTP load balancer.
+Cloud project administrators use the mon.cloud console to balance traffic across servers at layers 3 and 4 and distribute requests at layer 7. They can route selected traffic through service function chains (SFC) and mirror packets to a monitoring port. VPN as a service (VPNaaS) provides secure remote access and connects networks across sites. With DNS as a service (DNSaaS), administrators manage DNS servers, zones and records. They can also configure dynamic BGP routing, manage digital certificates with CAaaS, and collect and aggregate network traffic metrics.
 
 <!-- section-4 -->
 Run a pilot with your workload
@@ -113,7 +113,7 @@ Private cloud or rented VMs?
 @/knowledge/cloud-or-compute/
 
 <!-- cloud-case-label -->
-MonArk-IT case study
+MonArch Group case study
 
 <!-- cloud-case-url -->
 @/cases/monarch-it/

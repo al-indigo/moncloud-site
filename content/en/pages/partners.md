@@ -29,7 +29,7 @@ Impulse LMS solutions
 https://impulse-lms.com/#ihd-solutions
 
 <!-- ispras -->
-Ivannikov Institute for System Programming (ISP RAS)
+Ivannikov Institute for System Programming of the Russian Academy of Sciences (ISP RAS)
 
 <!-- ispras-description -->
 Our research and education partner since 2023. One area of collaboration is software development and integration using the Asperitas cloud platform and TrustTorch machine learning framework.
@@ -38,7 +38,7 @@ Our research and education partner since 2023. One area of collaboration is soft
 Institute website
 
 <!-- ispras-url -->
-https://www.ispras.ru/
+https://www.ispras.ru/en/
 
 <!-- ispras-more -->
 See ISP RAS MLM in action

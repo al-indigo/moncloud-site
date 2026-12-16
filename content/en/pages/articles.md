@@ -17,16 +17,16 @@ Research publications
 VDI
 
 <!-- link-1 -->
-Analyzing and optimizing remote desktop video streaming latency
+Analysis and optimization of video transmission delays in remote desktops
 
 <!-- url-1 -->
-https://doi.org/10.15514/ISPRAS-2026-38(1)-13
+https://www.mathnet.ru/eng/tisp1127
 
 <!-- paragraph-3 -->
 An investigation of latency in remote desktop streaming and ways to reduce response time.
 
 <!-- paragraph-4 -->
-I. S. Prokuryakov, D. A. Badalyan · Proceedings of the Institute for System Programming of the RAS
+I. S. Proskuriakov, D. A. Badalyan · Proceedings of the Institute for System Programming of the RAS
 
 <!-- section-2 -->
 2024
@@ -44,7 +44,7 @@ https://doi.org/10.1134/S1064562424701850
 TOMMANO transforms declarative network function descriptions into templates and workflows for cloud deployment.
 
 <!-- paragraph-7 -->
-Stolyarov Roman, Shvetcova Valeriya, Borisenko Oleg · Doklady Mathematics
+R. K. Stolyarov, V. V. Shvetcova, O. D. Borisenko · Doklady Mathematics
 
 <!-- section-3 -->
 2022
@@ -176,4 +176,4 @@ https://doi.org/10.15514/ISPRAS-2015-27(5)-4
 Load testing Keystone and evaluating the performance of the OpenStack identity service.
 
 <!-- paragraph-28 -->
-Igor Bogomolov, Arseniy Aleksiyants, Oleg Borisenko, Arutyun Avetisyan · Proceedings of the Institute for System Programming of the RAS
+I. V. Bogomolov, A. Aleksiyants, A. Sher, O. Borisenko, A. Avetisyan · Proceedings of ISP RAS
