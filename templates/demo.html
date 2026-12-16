@@ -4,49 +4,50 @@
 </header>
 <div class="shell demo-center section" data-media-base="@@demo_media_url@@">
   @@demo_sprite@@
-    <section id="player" class="player-panel" lang="ru" aria-labelledby="player-title" hidden>
+    <section id="player" class="player-panel" aria-labelledby="player-title" hidden>
       <div class="player-header">
         <div>
           <p id="chapter-position" class="chapter-position"></p>
-          <h2 id="player-title" tabindex="-1">Видеодемо</h2>
+          <h2 id="player-title" tabindex="-1">@@catalog_player_heading@@</h2>
         </div>
-        <button class="text-button" id="close-player" type="button">К подборке</button>
+        <button class="text-button" id="close-player" type="button">@@catalog_back_to_selection@@</button>
       </div>
       <div class="player-layout">
         <div class="playback" id="playback">
-          <video id="video" controls playsinline preload="metadata" aria-label="Видеодемо moncloud"></video>
+          <video id="video" controls playsinline preload="metadata" aria-label="@@catalog_video_label@@"></video>
         </div>
         <div class="chapters">
-          <h3>Главы</h3>
+          <h3>@@catalog_chapters@@</h3>
           <ol id="chapter-list"></ol>
         </div>
       </div>
+      <p class="chapter-position"@@catalog_media_note_hidden@@>@@catalog_media_note@@</p>
       <p id="player-feedback" class="player-feedback" role="status"></p>
     </section>
 
-    <section id="constructor" class="constructor" lang="ru" aria-label="Подборка видеодемо">
+    <section id="constructor" class="constructor" aria-label="@@catalog_builder_label@@">
       <div id="catalog-fallback">
-        <h2>Видеодемонстрации</h2>
+        <h2>@@catalog_fallback_heading@@</h2>
         @@demo_fallback@@
       </div>
       <div class="builder" id="catalog-builder" hidden>
         <div class="recipes">
-          <h2>Готовые сценарии</h2>
+          <h2>@@catalog_presets@@</h2>
           <div class="recipe-list" id="recipes"></div>
         </div>
         <div class="selection-slot" id="selection-slot">
           <aside class="selection" id="selection" aria-labelledby="selection-title">
             <div class="selection-head">
-              <h2 id="selection-title" tabindex="-1">Ваша подборка</h2>
-              <button class="text-button" id="reset" type="button" disabled>Очистить</button>
+              <h2 id="selection-title" tabindex="-1">@@catalog_selection_heading@@</h2>
+              <button class="text-button" id="reset" type="button" disabled>@@catalog_reset@@</button>
             </div>
             <p id="selection-count" class="selection-count" aria-live="polite"></p>
-            <button class="button primary start-button" id="start" type="button" disabled>Смотреть подборку</button>
-            <p class="selection-help">Добавляйте и убирайте темы в каталоге<span class="selection-direction"> слева</span>. Для встречи с командой <a href="#live-demo">запишитесь на живое демо</a>.</p>
+            <button class="button primary start-button" id="start" type="button" disabled>@@catalog_start@@</button>
+            <p class="selection-help">@@catalog_selection_intro@@<span class="selection-direction">@@catalog_selection_direction@@</span>. @@catalog_selection_help@@ <a href="#live-demo">@@catalog_request_demo@@</a>.</p>
           </aside>
         </div>
         <div class="catalog-heading">
-          <h2 id="catalog-title">Все темы</h2>
+          <h2 id="catalog-title">@@catalog_all_topics@@</h2>
           <p id="coverage-summary" hidden></p>
         </div>
         <div id="catalog" class="catalog"></div>
@@ -108,7 +109,7 @@
         </form>
       </section>
     </div>
-  <button type="button" id="coverage-toggle" class="coverage-toggle" lang="ru" aria-label="Показать или скрыть позиции без видео" aria-controls="catalog" aria-pressed="false"></button>
+  <button type="button" id="coverage-toggle" class="coverage-toggle" aria-label="@@catalog_coverage_toggle@@" aria-controls="catalog" aria-pressed="false"></button>
 
   <template id="window-template">
     <div class="time-window" role="group">
