@@ -216,6 +216,22 @@ def load_content(language, base_company, services, demo_markup, base_url):
                     ('all_contacts', 'open_image', 'view_demo')})
     dynamic.update({key: escape(value, quote=True) for key, value in services.items()})
     dynamic.update(demo_markup)
+    demo_form = read_json(content / 'demo-form.json')
+    dynamic.update({'request_' + key: escape(value, quote=True)
+                    for key, value in demo_form['labels'].items()})
+    dynamic['request_messages'] = escape(json_payload(demo_form['messages']), quote=True)
+    dynamic['request_contact_hint'] = escape(demo_form['messages']['contactHint'], quote=True)
+    dynamic['request_language'] = language
+    organization_logos = {
+        'ispras': ('ispras.png', 'ispras-en.png'),
+        'impulse': ('impulse.png', 'impulse-symbol.svg'),
+        'monarch': ('monarch.png', 'monarch-en.svg'),
+        'sechenov': ('sechenov.png', 'sechenov-en.png'),
+    }
+    for organization, variants in organization_logos.items():
+        dynamic[organization + '_logo'] = '@/assets/organizations/' + variants[language == 'en']
+    dynamic['impulse_home_label'] = '<strong>Impulse LMS</strong>' if language == 'en' else ''
+    dynamic['impulse_home_alt'] = '' if language == 'en' else 'Импульс'
     dynamic['compute_pricing'] = escape(json.dumps(read_json(CONTENT / 'compute-pricing.json')), quote=True)
     dynamic['email'] = escape(company['email'], quote=True)
     dynamic['calculator_labels'] = escape(json.dumps(labels['calculator'], ensure_ascii=False), quote=True)
@@ -239,7 +255,7 @@ def load_content(language, base_company, services, demo_markup, base_url):
         'knowledge': (*(content / 'pages' / (name + '.md') for name in knowledge_sections),
                       *knowledge_templates.values()),
         'compute': (CONTENT / 'compute-pricing.json', ROOT / 'static/calculator.js'),
-        'demo': (CONTENT / 'demo-catalog.json', CONTENT / 'services.json', demo_assets),
+        'demo': (CONTENT / 'demo-catalog.json', CONTENT / 'services.json', content / 'demo-form.json', demo_assets),
         'contacts': (CONTENT / 'company.json', content / 'company.json'),
     }
     extra_sources.update({name: (path,) for name, path in knowledge_templates.items()})

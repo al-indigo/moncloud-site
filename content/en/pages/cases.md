@@ -17,7 +17,7 @@ Customer projects
 Production deployment
 
 <!-- link-1 -->
-A private cloud for three MonArk divisions
+A private cloud for three divisions of the MonArch Group
 
 <!-- url-1 -->
 @/cases/monarch-it/

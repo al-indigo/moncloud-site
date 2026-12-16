@@ -5,10 +5,10 @@ mon.cloud demo — see the private cloud in action
 mon.cloud demo
 
 <!-- description -->
-Choose a ready-made scenario or build your own playlist. The catalog, videos and subtitles are in Russian.
+Choose a scenario or build your own playlist. The video catalog, audio and captions are in Russian.
 
 <!-- seo-description -->
-Explore the mon.cloud video catalogue with chapters and captions. Build a playlist around your tasks or book a live demo.
+Explore the mon.cloud video catalog in Russian, build a playlist, or request a live demo.
 
 <!-- live-link -->
-Book a live demo
+Request a live demo

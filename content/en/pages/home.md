@@ -188,7 +188,7 @@ Impulse LMS
 Education partner
 
 <!-- ispras -->
-Ivannikov Institute for System Programming (ISP RAS)
+Ivannikov Institute for System Programming of the Russian Academy of Sciences (ISP RAS)
 
 <!-- ispras-url -->
 @/partners/#ispras

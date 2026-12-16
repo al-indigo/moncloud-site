@@ -2,7 +2,7 @@
 mon.labs — custom systems software engineering and performance optimization
 
 <!-- description -->
-Investigate systems software constraints and evaluate improvements. We agree on the baseline, expected result and acceptance criteria with your engineering team.
+We identify what limits your system software and assess how to improve it. We agree on the baseline, expected result and acceptance criteria with your engineering team.
 
 <!-- paragraph-1 -->
 mon.labs
