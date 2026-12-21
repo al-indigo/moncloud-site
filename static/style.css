@@ -65,7 +65,8 @@ img { display: block; max-width: 100%; }
 .section { padding-block: var(--space); }
 main > .section + .section { padding-top: 0; }
 .section > h2 { margin-bottom: 14px; }
-.section > p:not(.kicker) { max-width: 83ch; }
+.section > p:not(.kicker), .section > p + .kb-list { max-width: 83ch; }
+.section > p + .kb-list { margin-block: 16px 20px; border-bottom: 1px solid var(--line); }
 .section p + p { margin-top: 8px; }
 .section p + .rowlink { display: inline-block; margin-top: 8px; }
 .section address, .sitefoot address { font-style: normal; }
