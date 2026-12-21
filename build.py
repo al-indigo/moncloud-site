@@ -60,12 +60,15 @@ def last_modified(paths):
 
 
 def inline(value):
-    # Editorial Markdown supports inline links. All other text is literal.
+    # Format bold text only in escaped prose, leaving links intact.
     parts = re.split(r'(\[[^\]\n]+\]\([^\s)]+\))', value)
     rendered = []
     for part in parts:
         match = re.fullmatch(r'\[([^\]]+)\]\(([^)]+)\)', part)
-        rendered.append(link(*match.groups()) if match else escape(part))
+        if match:
+            rendered.append(link(*match.groups()))
+        else:
+            rendered.append(re.sub(r'\*\*([^*\n]+)\*\*', r'<strong>\1</strong>', escape(part)))
     return ''.join(rendered)
 
 
