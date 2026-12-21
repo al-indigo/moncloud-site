@@ -1,7 +1,7 @@
 ---
 title: The mon.cloud platform receives certification from Russia’s FSTEC
 summary: The team at Sistemnye Resheniya LLC announces that the mon.cloud platform has passed certification tests and received certificate of conformity No. 5144, issued on 11 December 2026 by Russia’s Federal Service for Technical and Export Control (FSTEC).
-date: 2026-12-21
+date: 2026-12-11
 category: Certification
 ---
 
