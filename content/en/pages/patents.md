@@ -26,7 +26,7 @@ Extract from the license register (PDF)
 Russian software register
 
 <!-- paragraph-3 -->
-Domestic Cloud Platform 1.0 (moncloud), register entry No. 26306.
+Otechestvennaya oblachnaya platforma 1.0 (moncloud), register entry No. 26306.
 
 <!-- link-2 -->
 Open the register entry
@@ -89,7 +89,7 @@ Wormhole, №2024663386
 @/assets/pdf/rid-wormhole.pdf
 
 <!-- link-11 -->
-Domestic Cloud Platform 1.0, No. 2024687182
+Otechestvennaya oblachnaya platforma 1.0, No. 2024687182
 
 <!-- url-11 -->
 @/assets/pdf/rid-oop.pdf
