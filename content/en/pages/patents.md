@@ -10,6 +10,18 @@ Company
 <!-- heading-1 -->
 Licenses and documents
 
+<!-- certificate-title -->
+FSTEC certificate No. 5144
+
+<!-- certificate-description -->
+The certificate of conformity issued on 11 December 2026 confirms that mon.cloud meets the requirements for trust level 4 and protection class 4 for virtualization tools.
+
+<!-- certificate-link -->
+Check the FSTEC register (in Russian)
+
+<!-- certificate-url -->
+https://reestr.fstec.ru/reg3
+
 <!-- section-1 -->
 Russian FSTEC license
 
