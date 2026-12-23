@@ -255,9 +255,14 @@ a.news-source { text-decoration: underline; text-underline-offset: .17em; }
 .license-group { min-width: 0; padding: clamp(12px, 1.8vw, 20px); border: 1px solid var(--line); border-radius: 8px; }
 .license-group :is(h2, h3) { margin-bottom: 8px; font-size: 1.08rem; }
 .license-group > p { color: var(--muted); }
-.license-highlight { border-color: #ccdef8; background: #eef5ff; }
-.license-highlight > a { display: inline-block; margin-top: 8px; }
-#compatibility, .license-terms { grid-column: 1 / -1; }
+.license-highlight { display: flex; flex-direction: column; border-color: #ccdef8; background: #eef5ff; }
+.license-highlight > p { flex: 1; }
+.license-highlight > a { align-self: flex-start; margin-top: 8px; }
+.license-register { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; }
+.license-register :is(h2, h3) { margin: 0; }
+.license-register > a { grid-column: 2; grid-row: 1 / 3; }
+.section .license-register > a { margin-top: 0; }
+.license-register, #compatibility, .license-terms { grid-column: 1 / -1; }
 .license-list { display: grid; gap: 0 16px; margin: 0; padding: 0; list-style: none; }
 .license-list li + li { border-top: 1px solid #e7edf7; }
 .license-list a { display: block; padding-block: 7px; overflow-wrap: anywhere; }
@@ -273,7 +278,8 @@ a.news-source { text-decoration: underline; text-underline-offset: .17em; }
 .technology-list dd { color: var(--muted); }
 
 @media (max-width: 900px) {
-  .license-directory { grid-template-columns: minmax(0, 1fr); }
+  .license-directory, .license-register { grid-template-columns: minmax(0, 1fr); }
+  .license-register > a { grid-area: auto; justify-self: start; }
 }
 @media (max-width: 680px) {
   .knowledge-layout { grid-template-columns: minmax(0, 1fr); }
