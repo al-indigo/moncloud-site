@@ -29,10 +29,10 @@ Russian FSTEC license
 [[legal_name]] holds license No. Л050-00107-77/01590243 to develop and produce tools for protecting confidential information.
 
 <!-- link-1 -->
-Extract from the license register (PDF)
+Check the license in the FSTEC register (in Russian)
 
 <!-- url-1 -->
-@/assets/pdf/license-fstec.pdf
+https://reestr.fstec.ru/regview2?guid=8e164e63-2112-469f-a7e7-94968152abb3
 
 <!-- section-2 -->
 Russian software register
