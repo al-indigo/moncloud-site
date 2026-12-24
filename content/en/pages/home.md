@@ -161,7 +161,7 @@ mon.core brings together the software and infrastructure services of [[legal_nam
 Russian FSTEC license
 
 <!-- span-2 -->
-No. Л050-00107-77/01590243 · Registry extract and other documents
+No. Л050-00107-77/01590243 · Company documents
 
 <!-- url-16 -->
 @/knowledge/
