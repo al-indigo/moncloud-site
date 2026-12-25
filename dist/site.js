@@ -74,3 +74,16 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     }
   }
 }
+
+// The local calendar in Moscow is UTC+3. Load seasonal assets only from Dec 1 through Jan 14.
+const moscowDay = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(5, 10);
+if (moscowDay >= '12-01' || moscowDay <= '01-14') {
+  const garland = document.createElement('div');
+  garland.className = 'garland';
+  header.before(garland);
+
+  const script = document.createElement('script');
+  script.src = new URL('winter/garland.js', document.currentScript.src);
+  script.onerror = () => garland.remove();
+  document.head.append(script);
+}
