@@ -509,3 +509,112 @@ html:has(.image-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 .story-credit > .story-attribution:only-child { grid-column: 1 / -1; }
+
+/* A seasonal strip above the navigation. Only its ornaments respond to input. */
+.garland {
+  --height: clamp(104px, 8.4vw, 132px);
+  position: relative;
+  isolation: isolate;
+  height: var(--height);
+  flex: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.garland .fir, .garland .toys { position: absolute; inset: 0; }
+.garland .fir { pointer-events: none; }
+.garland .sprig {
+  position: absolute;
+  width: calc(var(--height) * 4.44);
+  height: calc(var(--height) * 1.48);
+  top: -33%;
+  background: url(winter/spruce.webp) center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 7.9%, black);
+  mask-image: linear-gradient(90deg, transparent, black 7.9%, black);
+}
+.garland .light {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 3px;
+  background: #fffef5;
+  border-radius: 50%;
+  box-shadow: 0 0 3px 1px #fff9c6, 0 0 7px 3px #ffd875bb, 0 0 13px 6px #ffa63161;
+  animation: treeglow 3.8s ease-in-out infinite alternate;
+}
+@keyframes treeglow {
+  0%, 12% { opacity: .12; }
+  65% { opacity: .88; }
+  100% { opacity: .48; }
+}
+.garland .toy {
+  position: absolute;
+  width: max(44px, calc(var(--size) + 8px));
+  height: var(--hit);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  touch-action: pan-y pinch-zoom;
+  outline-offset: 1px;
+}
+.garland .toy:focus-visible { outline: 2px solid white; box-shadow: 0 0 0 4px var(--blue); }
+.garland .pendulum {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  margin-left: calc(var(--size) * -.5);
+  margin-top: calc(-1 * var(--reach));
+  height: var(--reach);
+  transform-origin: center top;
+  pointer-events: none;
+}
+.garland .cord {
+  position: absolute;
+  width: 1.4px;
+  left: calc(50% - .7px);
+  bottom: calc(var(--size) * .625);
+  top: 0;
+  background: linear-gradient(90deg, #6f5d39c9, #ffefbc, #a6844b);
+  mask-image: linear-gradient(transparent, #000 28%);
+  box-shadow: 1px 0 1px #14170c65;
+}
+.garland .orb {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 100%;
+  transform: translateY(-58.6%);
+  filter: drop-shadow(0 3px 2px #00183b35) drop-shadow(0 1px 4px #010b1938);
+}
+.garland .orb img { width: 100%; height: auto; }
+.garland .orb .mark {
+  position: absolute;
+  width: 57%;
+  left: 21.5%;
+  top: 49%;
+  filter: drop-shadow(0 1px 1px #0a1a4540);
+}
+.garland .cobalt .mark { filter: brightness(0) invert(1) drop-shadow(0 1px 1px #0006377a); }
+.garland .shimmer {
+  position: absolute;
+  left: 13%;
+  top: 22%;
+  width: 28%;
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(50% 0,56% 42%,100% 50%,56% 57%,50% 100%,43% 57%,0 50%,43% 42%);
+  opacity: 0;
+}
+@media (max-width: 800px) {
+  .garland { --height: 96px; }
+}
+@media (max-width: 540px) {
+  .garland { --height: 87px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garland .light { opacity: .52; }
+}
