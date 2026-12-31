@@ -13,6 +13,21 @@ Research publications
 <!-- section-1 -->
 2026
 
+<!-- amano-category -->
+Networking
+
+<!-- amano-title -->
+Agentless Mechanism for Managing Software-Defined Networks in an OpenStack Cloud Environment Using OpenFlow Protocol
+
+<!-- amano-url -->
+https://www.ispras.ru/proceedings/isp_38_2026_6-4/isp_38_2026_6-4_23/
+
+<!-- amano-description -->
+Amano's architecture and test results: managing OpenStack networks without agents on compute nodes, using OpenFlow and Open vSwitch.
+
+<!-- amano-byline -->
+R. K. Stolyarov, O. D. Borisenko, D. I. Tulin, V. A. Arefev · Proceedings of ISP RAS, vol. 38, issue 6, part 4, pp. 23–40
+
 <!-- paragraph-2 -->
 VDI
 
